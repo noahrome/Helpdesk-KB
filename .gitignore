@@ -1,0 +1,24 @@
+# Generated document render and visual-QA outputs
+qa-*/
+
+# Local operating-system and editor files
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+
+# Local environment and secret files
+.env
+.env.*
+!.env.example
+
+# Common build and dependency outputs for adopting projects
+node_modules/
+dist/
+build/
+coverage/
+.cache/

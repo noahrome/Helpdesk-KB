@@ -1,0 +1,99 @@
+name: Publish internal SGK site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sgk-internal-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build approved website artifact
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the approved main revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Use Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: publication/site/package-lock.json
+      - name: Install website dependencies
+        working-directory: publication/site
+        run: npm ci
+      - name: Compile controlled website content
+        run: node publication/scripts/compile.mjs
+      - name: Build and export the website
+        working-directory: publication/site
+        run: |
+          set -euo pipefail
+          SGK_BASE_PATH=/SGK npm run build
+          node -e "const fs=require('fs');const p='dist/server/wrangler.json';const j=JSON.parse(fs.readFileSync(p));delete j.legacy_env;fs.writeFileSync(p,JSON.stringify(j));"
+          npm start -- --port 5190 >"${RUNNER_TEMP}/sgk-renderer.log" 2>&1 &
+          renderer_pid=$!
+          trap 'kill "${renderer_pid}" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS 'http://127.0.0.1:5190/' >/dev/null; then break; fi
+            if [[ "${attempt}" == 30 ]]; then cat "${RUNNER_TEMP}/sgk-renderer.log"; exit 1; fi
+            sleep 1
+          done
+          SGK_EXPORT_ORIGIN='http://127.0.0.1:5190' node scripts/export-static.mjs
+      - name: Assemble website-only artifact
+        working-directory: publication/site
+        run: |
+          mkdir deploy-package
+          cp -R dist-static/. deploy-package/
+          cp deploy/windows/web.config deploy/windows/ecosystem.config.cjs deploy/windows/feedback-server.cjs deploy/windows/deploy.ps1 deploy-package/
+      - name: Upload website artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sgk-internal-site
+          path: publication/site/deploy-package
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish artifact to dtiappsintdev
+    needs: build
+    runs-on: [self-hosted, Windows, X64, sgk-web]
+    timeout-minutes: 10
+    environment: internal-review
+    steps:
+      - name: Download approved website artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: sgk-internal-site
+          path: site-package
+      - name: Deploy only website content
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'sgk-static-deploy.zip'
+          if (Test-Path $archive) { Remove-Item $archive -Force }
+          Compress-Archive -Path 'site-package\*' -DestinationPath $archive -CompressionLevel Optimal
+          $sshDirectory = 'D:\actions-runner-sgk\.secrets'
+          $sshKey = Join-Path $sshDirectory 'sgk-deploy-ed25519'
+          $knownHosts = Join-Path $sshDirectory 'known_hosts'
+          scp.exe -i $sshKey -o "UserKnownHostsFile=$knownHosts" -o BatchMode=yes $archive 'a25347@127.0.0.1:C:/Users/a25347/sgk-static-deploy-actions.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Website package transfer failed.' }
+          scp.exe -i $sshKey -o "UserKnownHostsFile=$knownHosts" -o BatchMode=yes 'site-package\deploy.ps1' 'a25347@127.0.0.1:C:/Users/a25347/deploy-sgk-actions.ps1'
+          if ($LASTEXITCODE -ne 0) { throw 'Deployment script transfer failed.' }
+          ssh.exe -i $sshKey -o "UserKnownHostsFile=$knownHosts" -o BatchMode=yes a25347@127.0.0.1 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File C:/Users/a25347/deploy-sgk-actions.ps1 -ArchivePath C:/Users/a25347/sgk-static-deploy-actions.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Internal IIS deployment failed.' }
+      - name: Verify the internal endpoint
+        shell: powershell
+        run: |
+          $response = Invoke-WebRequest 'http://localhost/SGK/' -UseBasicParsing
+          if ($response.StatusCode -ne 200) { throw "Unexpected SGK status: $($response.StatusCode)" }
+          if ($response.Content -notmatch 'AI Liaison') { throw 'Published site does not contain the expected website role title.' }
+          if ($response.Content -match 'Visit DTI') { throw 'Removed Visit DTI link is present.' }

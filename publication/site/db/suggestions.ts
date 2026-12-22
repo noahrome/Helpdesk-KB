@@ -1,0 +1,2 @@
+import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+export const suggestions=sqliteTable('suggestions',{id:text('id').primaryKey(),userId:text('user_id').notNull(),submittedByName:text('submitted_by_name').notNull(),submittedByEmail:text('submitted_by_email').notNull(),section:text('section').notNull(),version:text('version').notNull(),body:text('body').notNull(),createdAt:integer('created_at').notNull()},t=>[index('suggestions_created').on(t.createdAt),index('suggestions_user_created').on(t.userId,t.createdAt)]);

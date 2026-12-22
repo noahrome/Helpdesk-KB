@@ -1,0 +1,2920 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sgk:project-schema:3.0.0",
+  "title": "SDLC Governance Kit project.json",
+  "description": "Portable structural contract for the SGK machine-readable current-state record. Conformance does not constitute governance approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "governance",
+    "project",
+    "repository",
+    "versioning",
+    "lifecycle",
+    "authorizedWork",
+    "stateHistory",
+    "summary",
+    "blocking",
+    "health",
+    "plan",
+    "progress",
+    "authorities",
+    "compliance",
+    "security",
+    "delivery",
+    "gates",
+    "authoritativeArtifacts",
+    "release",
+    "distribution",
+    "production",
+    "extensions"
+  ],
+  "properties": {
+    "$schema": {
+      "const": ".governance/schemas/project.schema.json"
+    },
+    "schemaVersion": {
+      "const": "3.0.0"
+    },
+    "governance": {
+      "$ref": "#/$defs/governance"
+    },
+    "project": {
+      "$ref": "#/$defs/project"
+    },
+    "repository": {
+      "$ref": "#/$defs/repository"
+    },
+    "versioning": {
+      "$ref": "#/$defs/versioning"
+    },
+    "lifecycle": {
+      "$ref": "#/$defs/lifecycle"
+    },
+    "authorizedWork": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/authorizedWork"
+        }
+      ]
+    },
+    "stateHistory": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stateTransition"
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "blocking": {
+      "$ref": "#/$defs/blocking"
+    },
+    "health": {
+      "$ref": "#/$defs/health"
+    },
+    "plan": {
+      "$ref": "#/$defs/plan"
+    },
+    "progress": {
+      "$ref": "#/$defs/progress"
+    },
+    "authorities": {
+      "$ref": "#/$defs/authorities"
+    },
+    "compliance": {
+      "$ref": "#/$defs/compliance"
+    },
+    "security": {
+      "$ref": "#/$defs/security"
+    },
+    "delivery": {
+      "$ref": "#/$defs/delivery"
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gate"
+      }
+    },
+    "authoritativeArtifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/authoritativeArtifact"
+      }
+    },
+    "release": {
+      "$ref": "#/$defs/release"
+    },
+    "distribution": {
+      "$ref": "#/$defs/distribution"
+    },
+    "production": {
+      "$ref": "#/$defs/production"
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "release": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "enum": [
+                  "released",
+                  "superseded"
+                ]
+              },
+              "releaseType": {
+                "enum": [
+                  "distribution",
+                  "hybrid"
+                ]
+              }
+            },
+            "required": [
+              "state",
+              "releaseType"
+            ]
+          }
+        },
+        "required": [
+          "release"
+        ]
+      },
+      "then": {
+        "properties": {
+          "distribution": {
+            "type": "object",
+            "properties": {
+              "baselineVersion": {
+                "$ref": "#/$defs/normalSemanticVersion"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "release": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "enum": [
+                  "released",
+                  "superseded"
+                ]
+              },
+              "releaseType": {
+                "enum": [
+                  "runtime",
+                  "hybrid"
+                ]
+              }
+            },
+            "required": [
+              "state",
+              "releaseType"
+            ]
+          }
+        },
+        "required": [
+          "release"
+        ]
+      },
+      "then": {
+        "properties": {
+          "production": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "not": {
+                  "const": "not-released"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "nullableIdentifier": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/identifier"
+        }
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nullableTimestamp": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/timestamp"
+        }
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "nullableDate": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/date"
+        }
+      ]
+    },
+    "semanticVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "nullableSemanticVersion": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/semanticVersion"
+        }
+      ]
+    },
+    "normalSemanticVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "nullableNormalSemanticVersion": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/normalSemanticVersion"
+        }
+      ]
+    },
+    "releaseCandidateVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)-rc\\.([1-9][0-9]*)$"
+    },
+    "releaseCandidateTag": {
+      "type": "string",
+      "pattern": "^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)-rc\\.([1-9][0-9]*)$"
+    },
+    "normalReleaseTag": {
+      "type": "string",
+      "pattern": "^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "fullSourceRevision": {
+      "type": "string",
+      "description": "A full Git SHA-1 or SHA-256 object identifier, or a non-Git revision qualified by its version-control scheme. Structural conformance cannot establish that the revision exists or is complete in its source system.",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64}|[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+)$"
+    },
+    "sha256Digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "controlledRecordPointer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "location",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "location": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "releaseArtifactIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "format",
+        "digest",
+        "retainedLocation",
+        "extensions"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "format": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256Digest"
+        },
+        "retainedLocation": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "releaseCandidateIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidateVersion",
+        "candidateTag",
+        "sourceRevision",
+        "artifact",
+        "candidateRecord",
+        "extensions"
+      ],
+      "properties": {
+        "candidateVersion": {
+          "$ref": "#/$defs/releaseCandidateVersion"
+        },
+        "candidateTag": {
+          "$ref": "#/$defs/releaseCandidateTag"
+        },
+        "sourceRevision": {
+          "$ref": "#/$defs/fullSourceRevision"
+        },
+        "artifact": {
+          "$ref": "#/$defs/releaseArtifactIdentity"
+        },
+        "candidateRecord": {
+          "$ref": "#/$defs/controlledRecordPointer"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "finalReleaseIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finalTag",
+        "releaseRecord",
+        "distributionLocation",
+        "releasedAt",
+        "extensions"
+      ],
+      "properties": {
+        "finalTag": {
+          "$ref": "#/$defs/normalReleaseTag"
+        },
+        "releaseRecord": {
+          "$ref": "#/$defs/controlledRecordPointer"
+        },
+        "distributionLocation": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "releasedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "workStatus": {
+      "enum": [
+        "proposed",
+        "draft",
+        "in-review",
+        "approved",
+        "ready",
+        "in-progress",
+        "complete",
+        "accepted",
+        "cancelled"
+      ]
+    },
+    "lifecycleStage": {
+      "enum": [
+        "idea",
+        "discovery",
+        "product-definition",
+        "architecture",
+        "development-planning",
+        "sprint-handoff",
+        "development",
+        "specialist-review",
+        "prototype",
+        "production-readiness",
+        "release",
+        "operations",
+        "evolution"
+      ]
+    },
+    "changeClass": {
+      "enum": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ]
+    },
+    "gateState": {
+      "enum": [
+        "not-assessed",
+        "not-required",
+        "pending",
+        "in-review",
+        "satisfied",
+        "blocked",
+        "waived"
+      ]
+    },
+    "healthState": {
+      "enum": [
+        "unknown",
+        "on-track",
+        "at-risk",
+        "off-track"
+      ]
+    },
+    "planComparisonState": {
+      "enum": [
+        "not-baselined",
+        "ahead",
+        "on-plan",
+        "forecast-late",
+        "late",
+        "complete"
+      ]
+    },
+    "releaseState": {
+      "enum": [
+        "not-planned",
+        "planned",
+        "candidate",
+        "authorized",
+        "released",
+        "failed",
+        "rolled-back",
+        "superseded",
+        "withdrawn"
+      ]
+    },
+    "releaseType": {
+      "enum": [
+        "distribution",
+        "runtime",
+        "hybrid"
+      ]
+    },
+    "productionState": {
+      "enum": [
+        "not-released",
+        "operational",
+        "degraded",
+        "incident",
+        "suspended"
+      ]
+    },
+    "decisionState": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "validationState": {
+      "enum": [
+        "not-planned",
+        "planned",
+        "not-run",
+        "running",
+        "passed",
+        "failed",
+        "blocked"
+      ]
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Project-specific additions that do not redefine or weaken canonical SGK fields.",
+      "additionalProperties": true
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "location",
+        "sourceAuthority",
+        "controlledRecordId",
+        "version",
+        "digest",
+        "access",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "location": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "sourceAuthority": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "controlledRecordId": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "version": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "digest": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "access": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "decidedBy",
+        "decidedAt",
+        "reason",
+        "evidence",
+        "extensions"
+      ],
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/decisionState"
+        },
+        "decidedBy": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "decidedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "reason": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "approved",
+                  "rejected",
+                  "superseded"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "decidedBy": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "decidedAt": {
+                "$ref": "#/$defs/timestamp"
+              },
+              "reason": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "evidence": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kit",
+        "version",
+        "workStatus",
+        "constitution",
+        "rulesDirectory",
+        "schema",
+        "policyReference",
+        "extensions"
+      ],
+      "properties": {
+        "kit": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/semanticVersion"
+        },
+        "workStatus": {
+          "$ref": "#/$defs/workStatus"
+        },
+        "constitution": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "rulesDirectory": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "schema": {
+          "const": ".governance/schemas/project.schema.json"
+        },
+        "policyReference": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/reference"
+            }
+          ]
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "outcome",
+        "businessOwner",
+        "productOwner",
+        "technicalOwner",
+        "programOwner",
+        "developmentVersion",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "outcome": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "businessOwner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "productOwner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "technicalOwner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "programOwner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "developmentVersion": {
+          "$ref": "#/$defs/semanticVersion"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "versionControl",
+        "host",
+        "remote",
+        "primaryBranch",
+        "changeIntegration",
+        "extensions"
+      ],
+      "properties": {
+        "versionControl": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "host": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "remote": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "primaryBranch": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "changeIntegration": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "versioning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scheme",
+        "specificationVersion",
+        "tagFormat",
+        "commitConvention",
+        "releasedVersionsImmutable",
+        "publicContract",
+        "extensions"
+      ],
+      "properties": {
+        "scheme": {
+          "const": "semver"
+        },
+        "specificationVersion": {
+          "const": "2.0.0"
+        },
+        "tagFormat": {
+          "const": "v{version}"
+        },
+        "commitConvention": {
+          "const": "conventional-commits-1.0.0"
+        },
+        "releasedVersionsImmutable": {
+          "const": true
+        },
+        "publicContract": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entityId",
+        "entityType",
+        "parentId",
+        "stage",
+        "frameworkPhase",
+        "workStatus",
+        "changeClass",
+        "extensions"
+      ],
+      "properties": {
+        "entityId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "entityType": {
+          "$ref": "#/$defs/identifier"
+        },
+        "parentId": {
+          "$ref": "#/$defs/nullableIdentifier"
+        },
+        "stage": {
+          "$ref": "#/$defs/lifecycleStage"
+        },
+        "frameworkPhase": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 11
+        },
+        "workStatus": {
+          "$ref": "#/$defs/workStatus"
+        },
+        "changeClass": {
+          "$ref": "#/$defs/changeClass"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "enum": [
+                  "idea",
+                  "discovery"
+                ]
+              }
+            },
+            "required": ["stage"]
+          },
+          "then": {
+            "properties": {
+              "frameworkPhase": {"const": 1}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {"const": "product-definition"}
+            },
+            "required": ["stage"]
+          },
+          "then": {
+            "properties": {
+              "frameworkPhase": {"const": 2}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {"const": "architecture"}
+            },
+            "required": ["stage"]
+          },
+          "then": {
+            "properties": {
+              "frameworkPhase": {"const": 3}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {"const": "development-planning"}
+            },
+            "required": ["stage"]
+          },
+          "then": {
+            "properties": {
+              "frameworkPhase": {"const": 4}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {"const": "sprint-handoff"}
+            },
+            "required": ["stage"]
+          },
+          "then": {
+            "properties": {
+              "frameworkPhase": {"const": 5}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {"const": "development"}
+            },
+            "required": ["stage"]
+          },
+          "then": {
+            "properties": {
+              "frameworkPhase": {"const": 6}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {"const": "specialist-review"}
+            },
+            "required": ["stage"]
+          },
+          "then": {
+            "properties": {
+              "frameworkPhase": {"const": 7}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {"const": "prototype"}
+            },
+            "required": ["stage"]
+          },
+          "then": {
+            "properties": {
+              "frameworkPhase": {"const": 8}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {"const": "production-readiness"}
+            },
+            "required": ["stage"]
+          },
+          "then": {
+            "properties": {
+              "frameworkPhase": {"const": 9}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {"const": "release"}
+            },
+            "required": ["stage"]
+          },
+          "then": {
+            "properties": {
+              "frameworkPhase": {"const": 10}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "enum": [
+                  "operations",
+                  "evolution"
+                ]
+              }
+            },
+            "required": ["stage"]
+          },
+          "then": {
+            "properties": {
+              "frameworkPhase": {"const": 11}
+            }
+          }
+        }
+      ]
+    },
+    "authorizedWork": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "location",
+        "title",
+        "scope",
+        "owner",
+        "changeClass",
+        "workStatus",
+        "approval",
+        "readiness",
+        "targetRelease",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "type": {
+          "enum": [
+            "sprint",
+            "change-record"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "owner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "changeClass": {
+          "$ref": "#/$defs/changeClass"
+        },
+        "workStatus": {
+          "$ref": "#/$defs/workStatus"
+        },
+        "approval": {
+          "$ref": "#/$defs/decision"
+        },
+        "readiness": {
+          "$ref": "#/$defs/decision"
+        },
+        "targetRelease": {
+          "$ref": "#/$defs/nullableNormalSemanticVersion"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "workStatus": {
+                "enum": [
+                  "ready",
+                  "in-progress",
+                  "complete",
+                  "accepted"
+                ]
+              }
+            },
+            "required": ["workStatus"]
+          },
+          "then": {
+            "properties": {
+              "owner": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "approval": {
+                "type": "object",
+                "properties": {
+                  "state": {"const": "approved"}
+                }
+              },
+              "readiness": {
+                "type": "object",
+                "properties": {
+                  "state": {"const": "approved"}
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "stateTransition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "entityId",
+        "dimension",
+        "previousValue",
+        "newValue",
+        "actor",
+        "reason",
+        "controllingRecordId",
+        "evidence",
+        "timestamp",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "entityId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "dimension": {
+          "enum": [
+            "lifecycle",
+            "work",
+            "blocking",
+            "health",
+            "plan",
+            "progress",
+            "gate",
+            "acceptance",
+            "validation",
+            "finding",
+            "decision",
+            "release",
+            "production",
+            "schema"
+          ]
+        },
+        "previousValue": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "newValue": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "actor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "controllingRecordId": {
+          "$ref": "#/$defs/nullableIdentifier"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "timestamp": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "requiredDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "decision",
+        "owner",
+        "state",
+        "scopeId",
+        "source",
+        "identifiedAt",
+        "requiredBy",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "decision": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "owner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "state": {
+          "$ref": "#/$defs/decisionState"
+        },
+        "scopeId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "source": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/reference"
+            }
+          ]
+        },
+        "identifiedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "requiredBy": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "description": "Derived reporting view. A mismatch with authoritative objects is a governance finding.",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "accountableOwner",
+        "currentDistributionBaseline",
+        "currentProductionBaseline",
+        "activeTargetRelease",
+        "lifecycleStage",
+        "workStatus",
+        "healthState",
+        "planComparisonState",
+        "progressPercent",
+        "nextMilestone",
+        "nextRequiredGateOrDecision",
+        "activeBlockerIds",
+        "decisionsRequired",
+        "lastUpdated",
+        "extensions"
+      ],
+      "properties": {
+        "outcome": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "accountableOwner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "currentDistributionBaseline": {
+          "$ref": "#/$defs/nullableNormalSemanticVersion"
+        },
+        "currentProductionBaseline": {
+          "$ref": "#/$defs/nullableNormalSemanticVersion"
+        },
+        "activeTargetRelease": {
+          "$ref": "#/$defs/nullableNormalSemanticVersion"
+        },
+        "lifecycleStage": {
+          "$ref": "#/$defs/lifecycleStage"
+        },
+        "workStatus": {
+          "$ref": "#/$defs/workStatus"
+        },
+        "healthState": {
+          "$ref": "#/$defs/healthState"
+        },
+        "planComparisonState": {
+          "$ref": "#/$defs/planComparisonState"
+        },
+        "progressPercent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "nextMilestone": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "nextRequiredGateOrDecision": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "activeBlockerIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "decisionsRequired": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requiredDecision"
+          }
+        },
+        "lastUpdated": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "blocker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "description",
+        "type",
+        "requiredAction",
+        "owner",
+        "identifiedAt",
+        "requiredBy",
+        "affectedWorkIds",
+        "mitigation",
+        "escalationStatus",
+        "resolvedAt",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "type": {
+          "$ref": "#/$defs/identifier"
+        },
+        "requiredAction": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "owner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "identifiedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "requiredBy": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "affectedWorkIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "mitigation": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "escalationStatus": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "resolvedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "blocking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "isBlocked",
+        "blockers",
+        "extensions"
+      ],
+      "properties": {
+        "isBlocked": {
+          "type": "boolean"
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/blocker"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "isBlocked": {
+                "const": true
+              }
+            },
+            "required": [
+              "isBlocked"
+            ]
+          },
+          "then": {
+            "properties": {
+              "blockers": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "blockers": {
+                "type": "array",
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "reason",
+        "evidence",
+        "assessedBy",
+        "assessedAt",
+        "correctiveAction",
+        "extensions"
+      ],
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/healthState"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "assessedBy": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "assessedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "correctiveAction": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "start",
+        "finish",
+        "scopeReference",
+        "supersedes",
+        "reason",
+        "approvedBy",
+        "approvedAt",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "start": {
+          "$ref": "#/$defs/nullableDate"
+        },
+        "finish": {
+          "$ref": "#/$defs/nullableDate"
+        },
+        "scopeReference": {
+          "$ref": "#/$defs/reference"
+        },
+        "supersedes": {
+          "$ref": "#/$defs/nullableIdentifier"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "approvedBy": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "approvedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "dateRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "finish"
+      ],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/nullableDate"
+        },
+        "finish": {
+          "$ref": "#/$defs/nullableDate"
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baselines",
+        "activeBaselineId",
+        "forecast",
+        "actual",
+        "comparisonState",
+        "varianceDays",
+        "toleranceDays",
+        "assessedAt",
+        "extensions"
+      ],
+      "properties": {
+        "baselines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/baseline"
+          }
+        },
+        "activeBaselineId": {
+          "$ref": "#/$defs/nullableIdentifier"
+        },
+        "forecast": {
+          "$ref": "#/$defs/dateRange"
+        },
+        "actual": {
+          "$ref": "#/$defs/dateRange"
+        },
+        "comparisonState": {
+          "$ref": "#/$defs/planComparisonState"
+        },
+        "varianceDays": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "toleranceDays": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "assessedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "percentComplete",
+        "progressBasis",
+        "completedUnits",
+        "totalUnits",
+        "measuredAt",
+        "extensions"
+      ],
+      "properties": {
+        "percentComplete": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "progressBasis": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "completedUnits": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "totalUnits": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "measuredAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "percentComplete": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "percentComplete"
+            ]
+          },
+          "then": {
+            "properties": {
+              "progressBasis": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "completedUnits": {
+                "type": "number",
+                "minimum": 0
+              },
+              "totalUnits": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "measuredAt": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "function",
+        "accountableParty",
+        "delegatedParty",
+        "decisionScope",
+        "effectiveAt",
+        "evidence",
+        "extensions"
+      ],
+      "properties": {
+        "function": {
+          "$ref": "#/$defs/identifier"
+        },
+        "accountableParty": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "delegatedParty": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "decisionScope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "effectiveAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "authorities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "governance",
+        "product",
+        "architecture",
+        "development",
+        "qa",
+        "securityPrivacy",
+        "uxAccessibility",
+        "documentation",
+        "release",
+        "operations",
+        "additional",
+        "extensions"
+      ],
+      "properties": {
+        "governance": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/authority"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "function": {
+                  "const": "governance"
+                }
+              }
+            }
+          ]
+        },
+        "product": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/authority"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "function": {
+                  "const": "product"
+                }
+              }
+            }
+          ]
+        },
+        "architecture": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/authority"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "function": {
+                  "const": "architecture"
+                }
+              }
+            }
+          ]
+        },
+        "development": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/authority"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "function": {
+                  "const": "development"
+                }
+              }
+            }
+          ]
+        },
+        "qa": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/authority"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "function": {
+                  "const": "qa"
+                }
+              }
+            }
+          ]
+        },
+        "securityPrivacy": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/authority"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "function": {
+                  "const": "security-privacy"
+                }
+              }
+            }
+          ]
+        },
+        "uxAccessibility": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/authority"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "function": {
+                  "const": "ux-accessibility"
+                }
+              }
+            }
+          ]
+        },
+        "documentation": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/authority"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "function": {
+                  "const": "documentation"
+                }
+              }
+            }
+          ]
+        },
+        "release": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/authority"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "function": {
+                  "const": "release"
+                }
+              }
+            }
+          ]
+        },
+        "operations": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/authority"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "function": {
+                  "const": "operations"
+                }
+              }
+            }
+          ]
+        },
+        "additional": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authority"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "complianceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "applicability",
+        "owner",
+        "source",
+        "assessedAt",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "category": {
+          "enum": [
+            "law-regulation",
+            "city-policy",
+            "security",
+            "privacy",
+            "records",
+            "accessibility",
+            "procurement",
+            "licensing",
+            "funding",
+            "data-governance",
+            "continuity",
+            "other"
+          ]
+        },
+        "applicability": {
+          "enum": [
+            "not-assessed",
+            "not-required",
+            "applicable"
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "source": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/reference"
+            }
+          ]
+        },
+        "assessedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "applicability": {
+                "const": "applicable"
+              }
+            },
+            "required": [
+              "applicability"
+            ]
+          },
+          "then": {
+            "properties": {
+              "owner": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "source": {
+                "$ref": "#/$defs/reference"
+              },
+              "assessedAt": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "references",
+        "extensions"
+      ],
+      "properties": {
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/complianceReference"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "classificationAuthority",
+        "baselineReference",
+        "owner",
+        "reviewState",
+        "extensions"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "classificationAuthority": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "baselineReference": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/reference"
+            }
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "reviewState": {
+          "$ref": "#/$defs/gateState"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "requirementOrRisk",
+        "responsibleFunction",
+        "state",
+        "environmentId",
+        "evidence",
+        "resultAt",
+        "limitations",
+        "controllingGateId",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "type": {
+          "$ref": "#/$defs/identifier"
+        },
+        "requirementOrRisk": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "responsibleFunction": {
+          "$ref": "#/$defs/identifier"
+        },
+        "state": {
+          "$ref": "#/$defs/validationState"
+        },
+        "environmentId": {
+          "$ref": "#/$defs/nullableIdentifier"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "resultAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "controllingGateId": {
+          "$ref": "#/$defs/nullableIdentifier"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "passed",
+                  "failed"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "type": "array",
+                "minItems": 1
+              },
+              "resultAt": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "purpose",
+        "classification",
+        "owner",
+        "isProduction",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "purpose": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "classification": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "owner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "isProduction": {
+          "type": "boolean"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "documentationLocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "location",
+        "extensions"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "discovery",
+            "product",
+            "architecture",
+            "decision",
+            "roadmap",
+            "sprint",
+            "review",
+            "release",
+            "operations",
+            "other"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requiredValidation",
+        "environments",
+        "documentationRoot",
+        "documentationLocations",
+        "extensions"
+      ],
+      "properties": {
+        "requiredValidation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/validation"
+          }
+        },
+        "environments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/environment"
+          }
+        },
+        "documentationRoot": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "documentationLocations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/documentationLocation"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "function",
+        "scopeType",
+        "scopeId",
+        "targetRelease",
+        "state",
+        "owner",
+        "decision",
+        "decisionAt",
+        "evidence",
+        "conditions",
+        "exceptionReference",
+        "reviewAt",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "function": {
+          "$ref": "#/$defs/identifier"
+        },
+        "scopeType": {
+          "$ref": "#/$defs/identifier"
+        },
+        "scopeId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "targetRelease": {
+          "$ref": "#/$defs/nullableNormalSemanticVersion"
+        },
+        "state": {
+          "$ref": "#/$defs/gateState"
+        },
+        "owner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "decision": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "decisionAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "exceptionReference": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/reference"
+            }
+          ]
+        },
+        "reviewAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "not": {
+                  "const": "not-assessed"
+                }
+              }
+            },
+            "required": ["state"]
+          },
+          "then": {
+            "properties": {
+              "owner": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "not-required",
+                  "satisfied",
+                  "waived"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "owner": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "decision": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "decisionAt": {
+                "$ref": "#/$defs/timestamp"
+              },
+              "evidence": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "waived"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "exceptionReference": {
+                "$ref": "#/$defs/reference"
+              },
+              "reviewAt": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "blocked"
+              }
+            },
+            "required": ["state"]
+          },
+          "then": {
+            "properties": {
+              "conditions": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "authoritativeArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "authorityLevel",
+        "owner",
+        "location",
+        "version",
+        "decisionState",
+        "approvedBy",
+        "approvedAt",
+        "supersedes",
+        "digest",
+        "controlledRecordId",
+        "access",
+        "extensions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "type": {
+          "$ref": "#/$defs/identifier"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "authorityLevel": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "owner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "location": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "decisionState": {
+          "$ref": "#/$defs/decisionState"
+        },
+        "approvedBy": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "approvedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "supersedes": {
+          "$ref": "#/$defs/nullableIdentifier"
+        },
+        "digest": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "controlledRecordId": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "access": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targetVersion",
+        "releaseType",
+        "candidateIdentity",
+        "state",
+        "authorizedBy",
+        "authorizedAt",
+        "finalIdentity",
+        "extensions"
+      ],
+      "properties": {
+        "targetVersion": {
+          "$ref": "#/$defs/nullableNormalSemanticVersion"
+        },
+        "releaseType": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/releaseType"
+            }
+          ]
+        },
+        "candidateIdentity": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/releaseCandidateIdentity"
+            }
+          ]
+        },
+        "state": {
+          "$ref": "#/$defs/releaseState"
+        },
+        "authorizedBy": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "authorizedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "finalIdentity": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/finalReleaseIdentity"
+            }
+          ]
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "not": {
+                  "const": "not-planned"
+                }
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "targetVersion": {
+                "$ref": "#/$defs/normalSemanticVersion"
+              },
+              "releaseType": {
+                "$ref": "#/$defs/releaseType"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "not-planned"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "targetVersion": {
+                "type": "null"
+              },
+              "releaseType": {
+                "type": "null"
+              },
+              "candidateIdentity": {
+                "type": "null"
+              },
+              "authorizedBy": {
+                "type": "null"
+              },
+              "authorizedAt": {
+                "type": "null"
+              },
+              "finalIdentity": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "planned"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "candidateIdentity": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "planned",
+                  "candidate"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "authorizedBy": {
+                "type": "null"
+              },
+              "authorizedAt": {
+                "type": "null"
+              },
+              "finalIdentity": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "candidate",
+                  "authorized",
+                  "released",
+                  "rolled-back",
+                  "superseded"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "candidateIdentity": {
+                "$ref": "#/$defs/releaseCandidateIdentity"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "authorized",
+                  "released",
+                  "rolled-back",
+                  "superseded"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "authorizedBy": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "authorizedAt": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "authorized"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "finalIdentity": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "released",
+                  "superseded"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "finalIdentity": {
+                "$ref": "#/$defs/finalReleaseIdentity"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "distribution": {
+      "type": "object",
+      "description": "Current authorized non-runtime distribution baseline, independent of the active target release.",
+      "additionalProperties": false,
+      "required": [
+        "baselineVersion",
+        "location",
+        "owner",
+        "releaseRecord",
+        "publishedAt",
+        "extensions"
+      ],
+      "properties": {
+        "baselineVersion": {
+          "$ref": "#/$defs/nullableNormalSemanticVersion"
+        },
+        "location": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "owner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "releaseRecord": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/controlledRecordPointer"
+            }
+          ]
+        },
+        "publishedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "baselineVersion": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "baselineVersion"
+            ]
+          },
+          "then": {
+            "properties": {
+              "location": {
+                "type": "null"
+              },
+              "owner": {
+                "type": "null"
+              },
+              "releaseRecord": {
+                "type": "null"
+              },
+              "publishedAt": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "baselineVersion": {
+                "$ref": "#/$defs/normalSemanticVersion"
+              },
+              "location": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "owner": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "releaseRecord": {
+                "$ref": "#/$defs/controlledRecordPointer"
+              },
+              "publishedAt": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "production": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "baselineVersion",
+        "environmentId",
+        "owner",
+        "assessedAt",
+        "extensions"
+      ],
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/productionState"
+        },
+        "baselineVersion": {
+          "$ref": "#/$defs/nullableNormalSemanticVersion"
+        },
+        "environmentId": {
+          "$ref": "#/$defs/nullableIdentifier"
+        },
+        "owner": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "assessedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "not-released"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "baselineVersion": {
+                "type": "null"
+              },
+              "environmentId": {
+                "type": "null"
+              },
+              "owner": {
+                "type": "null"
+              },
+              "assessedAt": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "not": {
+                  "const": "not-released"
+                }
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "baselineVersion": {
+                "$ref": "#/$defs/normalSemanticVersion"
+              },
+              "environmentId": {
+                "$ref": "#/$defs/identifier"
+              },
+              "owner": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "assessedAt": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

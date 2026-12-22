@@ -1,0 +1,3678 @@
+{
+  "$schema": ".governance/schemas/project.schema.json",
+  "schemaVersion": "3.0.0",
+  "governance": {
+    "kit": "SGK",
+    "version": "1.0.0-dev.8",
+    "workStatus": "in-progress",
+    "constitution": "GOVERNANCE.md",
+    "rulesDirectory": ".governance/rules",
+    "schema": ".governance/schemas/project.schema.json",
+    "policyReference": {
+      "id": "REF-SGK-POLICY-ADMINISTRATION",
+      "title": "SGK policy-administration and pre-adoption record",
+      "location": "GOVERNANCE.md",
+      "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+      "controlledRecordId": "SGK-POLICY-ADMINISTRATION",
+      "version": "1.0.0-dev.8",
+      "digest": null,
+      "access": "repository; formal City values require the controlled City adoption record",
+      "extensions": {}
+    },
+    "extensions": {}
+  },
+  "project": {
+    "id": "sdlc-governance-kit",
+    "name": "SDLC Governance Kit",
+    "outcome": "A small, coherent, tool-neutral development operating system that developers and AI agents can follow.",
+    "businessOwner": "Enterprise AI Manager",
+    "productOwner": "Enterprise AI Manager",
+    "technicalOwner": "Enterprise AI Manager",
+    "programOwner": null,
+    "developmentVersion": "1.0.0-dev.8",
+    "extensions": {}
+  },
+  "repository": {
+    "versionControl": "git",
+    "host": "github",
+    "remote": "https://github.com/dpiersol/sdlc-governance-kit",
+    "primaryBranch": "main",
+    "changeIntegration": "pull-request",
+    "extensions": {}
+  },
+  "versioning": {
+    "scheme": "semver",
+    "specificationVersion": "2.0.0",
+    "tagFormat": "v{version}",
+    "commitConvention": "conventional-commits-1.0.0",
+    "releasedVersionsImmutable": true,
+    "publicContract": [
+      "user-visible-behavior",
+      "api-and-integration-contracts",
+      "data-and-configuration-formats",
+      "identity-and-security-behavior",
+      "operational-and-support-commitments"
+    ],
+    "extensions": {}
+  },
+  "lifecycle": {
+    "entityId": "CHG-SGK-PUBLICATION-001",
+    "entityType": "change-record",
+    "parentId": "sdlc-governance-kit",
+    "stage": "specialist-review",
+    "frameworkPhase": 7,
+    "workStatus": "in-review",
+    "changeClass": "C4",
+    "extensions": {}
+  },
+  "authorizedWork": {
+    "id": "CHG-SGK-PUBLICATION-001",
+    "type": "change-record",
+    "location": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+    "title": "SGK publication closeout and editorial review",
+    "scope": [
+      "Review complete text; preserve source framework and NIST originals.",
+      "Build complete linked Word/PDF editions and invited-reviewer website with durable suggestions.",
+      "Keep consultation as separate follow-up; prepare exact release evidence.",
+      "No training, BuildTracker, automated enforcement, unrelated enhancements, or invented City adoption."
+    ],
+    "owner": "Enterprise AI Manager",
+    "changeClass": "C4",
+    "workStatus": "in-review",
+    "approval": {
+      "state": "approved",
+      "decidedBy": "Enterprise AI Manager",
+      "decidedAt": "2026-09-11T17:48:40.655Z",
+      "reason": "Owner authorizes SGK completion, full-text review, Word/PDF and invited-reviewer website with suggestions. Consultation continues outside this build.",
+      "evidence": [
+        {
+          "id": "REF-SGK-PUBLICATION-001",
+          "title": "SGK publication closeout and editorial review",
+          "location": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+          "sourceAuthority": "Enterprise AI Manager",
+          "controlledRecordId": "CHG-SGK-PUBLICATION-001",
+          "version": "active-publication-build",
+          "digest": null,
+          "access": "repository and originating task",
+          "extensions": {}
+        }
+      ],
+      "extensions": {
+        "timestampBasis": "instruction recorded during implementation; not the original message time"
+      }
+    },
+    "readiness": {
+      "state": "approved",
+      "decidedBy": "Enterprise AI Manager",
+      "decidedAt": "2026-09-11T17:48:40.655Z",
+      "reason": "Controlled source, publishing tools, and owner-defined audience are available.",
+      "evidence": [
+        {
+          "id": "REF-SGK-PUBLICATION-001",
+          "title": "SGK publication closeout and editorial review",
+          "location": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+          "sourceAuthority": "Enterprise AI Manager",
+          "controlledRecordId": "CHG-SGK-PUBLICATION-001",
+          "version": "active-publication-build",
+          "digest": null,
+          "access": "repository and originating task",
+          "extensions": {}
+        }
+      ],
+      "extensions": {
+        "timestampBasis": "instruction recorded during implementation; not the original message time"
+      }
+    },
+    "targetRelease": "1.0.0",
+    "extensions": {
+      "sourceBaselineRevision": "52976b4a18186a9f168386b018e9aa90c82de6ad",
+      "previousAuthorizedWorkLocation": "git:52976b4a18186a9f168386b018e9aa90c82de6ad:project.json",
+      "consultationSequencing": "separate-follow-up-not-build-blocker",
+      "audience": "invited-reviewers-with-sign-in",
+      "publicationEvidence": "docs/planning/sgk-v1-review/12-publication-closeout.md"
+    }
+  },
+  "stateHistory": [
+    {
+      "id": "STATE-SGK-SCHEMA-2-001",
+      "entityId": "sdlc-governance-kit",
+      "dimension": "schema",
+      "previousValue": "1.1.0",
+      "newValue": "2.0.0",
+      "actor": "development-function",
+      "reason": "Implement the owner-approved project-state data contract and portable executable schema.",
+      "controllingRecordId": "CHG-SGK-SECTION-4",
+      "evidence": [
+        {
+          "id": "REF-SGK-SCHEMA-2",
+          "title": "SGK project.json schema 2.0.0",
+          "location": ".governance/schemas/history/project.schema-2.0.0.json",
+          "sourceAuthority": "SGK governance authority",
+          "controlledRecordId": "SGK-PROJECT-SCHEMA-2.0.0",
+          "version": "2.0.0",
+          "digest": "sha256:1efc70552dcd0393b9ee6af576dd895382d7047ce295a95f5c7339762f94d404",
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T12:35:12-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-SECTION-4-REVIEW-001",
+      "entityId": "sgk-v1-review-package",
+      "dimension": "work",
+      "previousValue": "in-progress",
+      "newValue": "complete",
+      "actor": "development-function",
+      "reason": "Section 4 implementation completed and prepared for owner closeout review.",
+      "controllingRecordId": "CHG-SGK-SECTION-4",
+      "evidence": [
+        {
+          "id": "REF-SGK-SECTION-4-IMPLEMENTATION",
+          "title": "Section 4 implementation",
+          "location": "project.json",
+          "sourceAuthority": "SGK development function",
+          "controlledRecordId": "CHG-SGK-SECTION-4",
+          "version": "1.0.0-dev.3",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T11:42:01-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-SECTION-4-ACCEPTED-001",
+      "entityId": "CHG-SGK-SECTION-4",
+      "dimension": "acceptance",
+      "previousValue": "complete",
+      "newValue": "accepted",
+      "actor": "SGK owner",
+      "reason": "The owner accepted and closed the Section 4 data-contract and schema implementation.",
+      "controllingRecordId": "DEC-SGK-SECTION-4-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-SECTION-4-CLOSEOUT-DECISION",
+          "title": "Section 4 closeout record",
+          "location": "docs/planning/sgk-v1-review/04-project-state-data-contract-proposal.md",
+          "sourceAuthority": "SGK owner",
+          "controlledRecordId": "DEC-SGK-SECTION-4-CLOSEOUT",
+          "version": "accepted-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T12:47:50-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-SECTION-5-REVIEW-001",
+      "entityId": "sgk-v1-readiness-audit",
+      "dimension": "work",
+      "previousValue": "complete",
+      "newValue": "in-review",
+      "actor": "SGK owner",
+      "reason": "Section 4 was closed and the owner directed the Section 5 cross-document readiness review to begin.",
+      "controllingRecordId": "SGK-REVIEW-05",
+      "evidence": [
+        {
+          "id": "REF-SGK-SECTION-5-AUDIT",
+          "title": "SGK v1.0 Cross-Document Readiness Audit",
+          "location": "docs/planning/sgk-v1-review/05-cross-document-readiness-audit.md",
+          "sourceAuthority": "SGK governance authority",
+          "controlledRecordId": "SGK-REVIEW-05",
+          "version": "owner-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T12:47:50-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-SECTION-5-DISPOSITION-001",
+      "entityId": "sgk-v1-readiness-audit",
+      "dimension": "gate",
+      "previousValue": "in-review",
+      "newValue": "satisfied",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner approved all four Section 5 dispositions and authorized incorporation of Findings 1 through 11.",
+      "controllingRecordId": "DEC-SGK-SECTION-5-DISPOSITION",
+      "evidence": [
+        {
+          "id": "REF-SGK-SECTION-5-APPROVAL",
+          "title": "Section 5 approved dispositions",
+          "location": "docs/planning/sgk-v1-review/05-cross-document-readiness-audit.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-SECTION-5-DISPOSITION",
+          "version": "approved-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T13:25:52-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDINGS-1-11-IMPLEMENTATION-001",
+      "entityId": "sgk-v1-findings-1-11-remediation",
+      "dimension": "work",
+      "previousValue": "ready",
+      "newValue": "in-progress",
+      "actor": "development-function",
+      "reason": "Begin the owner-authorized incorporation of Findings 1 through 11.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-1-11",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-1-11-START",
+          "title": "Section 5 incorporation authorization",
+          "location": "docs/planning/sgk-v1-review/05-cross-document-readiness-audit.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "CHG-SGK-FINDINGS-1-11",
+          "version": "1.0.0-dev.4",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T13:25:52-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDINGS-1-11-COMPLETE-001",
+      "entityId": "sgk-v1-findings-1-11-remediation",
+      "dimension": "work",
+      "previousValue": "in-progress",
+      "newValue": "complete",
+      "actor": "development-function",
+      "reason": "The authorized Findings 1 through 11 remediation and cross-document validation are complete and ready for owner closeout review.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-1-11",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-1-11-COMPLETE",
+          "title": "Section 5 remediation and validation record",
+          "location": "docs/planning/sgk-v1-review/05-cross-document-readiness-audit.md",
+          "sourceAuthority": "SGK development function",
+          "controlledRecordId": "CHG-SGK-FINDINGS-1-11",
+          "version": "1.0.0-dev.4",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T13:43:16-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDINGS-1-11-ACCEPTED-001",
+      "entityId": "sgk-v1-findings-1-11-remediation",
+      "dimension": "acceptance",
+      "previousValue": "complete",
+      "newValue": "accepted",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner verified the incorporated remediation, approved Findings 001 through 004 and 009 through 011, and confirmed that Findings 1 through 11 are closed.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-1-11-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-1-11-ACCEPTANCE",
+          "title": "Findings 1 through 11 owner closeout",
+          "location": "docs/planning/sgk-v1-review/05-cross-document-readiness-audit.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-1-11-CLOSEOUT",
+          "version": "accepted-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T14:10:10-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-12-REVIEW-001",
+      "entityId": "FINDING-SGK-012",
+      "dimension": "work",
+      "previousValue": "draft",
+      "newValue": "in-review",
+      "actor": "development-function",
+      "reason": "The owner directed work to Finding 12, and the bounded candidate-to-final identity procedure is prepared for owner review without changing release policy.",
+      "controllingRecordId": "SGK-REVIEW-07",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-12-PROPOSAL",
+          "title": "Finding 12 candidate-to-final identity proposal",
+          "location": "docs/planning/sgk-v1-review/07-candidate-to-final-identity-proposal.md",
+          "sourceAuthority": "SGK development function",
+          "controlledRecordId": "SGK-REVIEW-07",
+          "version": "proposed-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T14:10:10-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-12-DECISION-001",
+      "entityId": "FINDING-SGK-012",
+      "dimension": "decision",
+      "previousValue": "proposed",
+      "newValue": "approved",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner approved all seven candidate-to-final identity decisions and the development-layer work-identity preflight and directed incorporation.",
+      "controllingRecordId": "DEC-SGK-FINDING-12-PROCEDURE",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-12-APPROVAL",
+          "title": "Finding 12 procedure approval",
+          "location": "docs/planning/sgk-v1-review/07-candidate-to-final-identity-proposal.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDING-12-PROCEDURE",
+          "version": "approved-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T14:40:50-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-12-COMPLETE-001",
+      "entityId": "FINDING-SGK-012",
+      "dimension": "work",
+      "previousValue": "in-review",
+      "newValue": "complete",
+      "actor": "development-function",
+      "reason": "The approved Finding 12 procedure and development-layer identity preflight are incorporated and validated for owner closeout.",
+      "controllingRecordId": "CHG-SGK-FINDING-12",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-12-IMPLEMENTATION",
+          "title": "Finding 12 implementation and validation evidence",
+          "location": "docs/planning/sgk-v1-review/05-cross-document-readiness-audit.md",
+          "sourceAuthority": "SGK development function",
+          "controlledRecordId": "CHG-SGK-FINDING-12",
+          "version": "1.0.0-dev.5",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T14:51:05-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-12-CLOSED-001",
+      "entityId": "FINDING-SGK-012",
+      "dimension": "finding",
+      "previousValue": "resolved",
+      "newValue": "closed",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner directed administrative closure of Finding 12 and continuation into the final independent audit.",
+      "controllingRecordId": "DEC-SGK-FINDING-12-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-12-CLOSEOUT-DECISION",
+          "title": "Finding 12 owner closeout record",
+          "location": "docs/planning/sgk-v1-review/07-candidate-to-final-identity-proposal.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDING-12-CLOSEOUT",
+          "version": "closed-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T17:16:15-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-12-GATE-CLOSED-001",
+      "entityId": "GATE-GOV-SGK-FINDING-12-REMEDIATION-001",
+      "dimension": "gate",
+      "previousValue": "in-review",
+      "newValue": "satisfied",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner accepted the incorporated Finding 12 remediation and closed the finding.",
+      "controllingRecordId": "DEC-SGK-FINDING-12-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-12-GATE-CLOSEOUT",
+          "title": "Finding 12 owner closeout record",
+          "location": "docs/planning/sgk-v1-review/07-candidate-to-final-identity-proposal.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDING-12-CLOSEOUT",
+          "version": "closed-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T17:16:15-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINAL-AUDIT-START-001",
+      "entityId": "SGK-FINAL-AUDIT",
+      "dimension": "work",
+      "previousValue": "ready",
+      "newValue": "in-progress",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner directed the final independent audit after closing Finding 12.",
+      "controllingRecordId": "DEC-SGK-FINAL-AUDIT-AUTHORIZATION",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINAL-AUDIT-START",
+          "title": "Final independent audit authorization",
+          "location": "docs/planning/sgk-v1-review/08-final-sgk-audit.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINAL-AUDIT-AUTHORIZATION",
+          "version": "audit-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-08T17:16:15-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINAL-AUDIT-COMPLETE-001",
+      "entityId": "SGK-FINAL-AUDIT",
+      "dimension": "work",
+      "previousValue": "in-progress",
+      "newValue": "complete",
+      "actor": "SGK primary agent",
+      "reason": "The final independent cross-document and repository audit is complete and ready for owner review.",
+      "controllingRecordId": "SGK-REVIEW-08",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINAL-AUDIT-COMPLETE",
+          "title": "SGK v1.0 Final Independent Audit",
+          "location": "docs/planning/sgk-v1-review/08-final-sgk-audit.md",
+          "sourceAuthority": "SGK audit functions",
+          "controlledRecordId": "SGK-REVIEW-08",
+          "version": "audit-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T08:54:35-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINAL-AUDIT-BLOCKED-001",
+      "entityId": "sdlc-governance-kit",
+      "dimension": "blocking",
+      "previousValue": false,
+      "newValue": true,
+      "actor": "SGK audit functions",
+      "reason": "The final audit identified Findings 13 through 20, which require owner disposition and correction before final approval or release.",
+      "controllingRecordId": "SGK-REVIEW-08",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINAL-AUDIT-BLOCKERS",
+          "title": "SGK v1.0 Final Independent Audit findings",
+          "location": "docs/planning/sgk-v1-review/08-final-sgk-audit.md",
+          "sourceAuthority": "SGK audit functions",
+          "controlledRecordId": "SGK-REVIEW-08",
+          "version": "audit-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T08:54:35-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDINGS-13-20-DISPOSITION-001",
+      "entityId": "SGK-FINAL-AUDIT-FINDINGS-13-20",
+      "dimension": "decision",
+      "previousValue": "proposed",
+      "newValue": "approved",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner approved all Findings 13 through 20 and directed all bounded remediation changes.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-DISPOSITION",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-13-20-DISPOSITION",
+          "title": "Final-audit findings and owner disposition",
+          "location": "docs/planning/sgk-v1-review/08-final-sgk-audit.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-DISPOSITION",
+          "version": "approved-remediation-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T12:20:28-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDINGS-13-20-START-001",
+      "entityId": "SGK-FINAL-AUDIT-REMEDIATION",
+      "dimension": "work",
+      "previousValue": "ready",
+      "newValue": "in-progress",
+      "actor": "SGK primary agent",
+      "reason": "Begin the owner-authorized bounded remediation of Findings 13 through 20.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-13-20-START",
+          "title": "Final-audit remediation record",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK governance authority",
+          "controlledRecordId": "CHG-SGK-FINDINGS-13-20",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T12:20:28-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-SCHEMA-3-001",
+      "entityId": "sdlc-governance-kit",
+      "dimension": "schema",
+      "previousValue": "2.0.0",
+      "newValue": "3.0.0",
+      "actor": "development-function",
+      "reason": "Implement the approved Finding 14 breaking correction to the portable release-identity contract.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-SCHEMA-3",
+          "title": "SGK project.json schema 3.0.0",
+          "location": ".governance/schemas/project.schema.json",
+          "sourceAuthority": "SGK governance authority",
+          "controlledRecordId": "SGK-PROJECT-SCHEMA-3.0.0",
+          "version": "3.0.0",
+          "digest": "sha256:c75528d6a332cd0e7fd9f7b380ac523ff12a573c9fea9b1b276be4b9ef498651",
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T13:46:11-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-13-RESOLVED-001",
+      "entityId": "FINDING-SGK-013",
+      "dimension": "finding",
+      "previousValue": "open",
+      "newValue": "resolved",
+      "actor": "development-function",
+      "reason": "Candidate validation, readiness, acceptance, and the separate immutable decision record now precede candidate state.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-13-REMEDIATION",
+          "title": "Finding 13 remediation evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK development function",
+          "controlledRecordId": "FINDING-SGK-013",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T13:46:11-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-14-RESOLVED-001",
+      "entityId": "FINDING-SGK-014",
+      "dimension": "finding",
+      "previousValue": "open",
+      "newValue": "resolved",
+      "actor": "development-function",
+      "reason": "Schema 3.0.0 now represents and state-conditionally requires the canonical candidate and final release identities.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-14-REMEDIATION",
+          "title": "Finding 14 schema and validation evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK development and QA functions",
+          "controlledRecordId": "FINDING-SGK-014",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "schemaDigest": "sha256:c75528d6a332cd0e7fd9f7b380ac523ff12a573c9fea9b1b276be4b9ef498651"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T13:46:11-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-15-RESOLVED-001",
+      "entityId": "FINDING-SGK-015",
+      "dimension": "finding",
+      "previousValue": "open",
+      "newValue": "resolved",
+      "actor": "development-function",
+      "reason": "Delegated decision prohibitions are absolute, and operational external actions require separate authority plus an exact charter.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-15-REMEDIATION",
+          "title": "Finding 15 remediation evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK development function",
+          "controlledRecordId": "FINDING-SGK-015",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T13:46:11-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-16-RESOLVED-001",
+      "entityId": "FINDING-SGK-016",
+      "dimension": "finding",
+      "previousValue": "open",
+      "newValue": "resolved",
+      "actor": "development-function",
+      "reason": "The common lifecycle record and prototype evaluation, evidence, decision, and return controls are now authoritative.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-16-REMEDIATION",
+          "title": "Finding 16 remediation evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK development function",
+          "controlledRecordId": "FINDING-SGK-016",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T13:46:11-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-17-RESOLVED-001",
+      "entityId": "FINDING-SGK-017",
+      "dimension": "finding",
+      "previousValue": "open",
+      "newValue": "resolved",
+      "actor": "development-function",
+      "reason": "Materiality, accountable authority, equivalent review, C1 expedited handling, and primary-branch obligations now have common criteria.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-17-REMEDIATION",
+          "title": "Finding 17 remediation evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK development function",
+          "controlledRecordId": "FINDING-SGK-017",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T13:46:11-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-18-RESOLVED-001",
+      "entityId": "FINDING-SGK-018",
+      "dimension": "finding",
+      "previousValue": "open",
+      "newValue": "resolved",
+      "actor": "development-function",
+      "reason": "Released now covers controlled publication or deployment as applicable, with distinct distribution and production baselines.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-18-REMEDIATION",
+          "title": "Finding 18 remediation evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK development function",
+          "controlledRecordId": "FINDING-SGK-018",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T13:46:11-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-19-RESOLVED-001",
+      "entityId": "FINDING-SGK-019",
+      "dimension": "finding",
+      "previousValue": "open",
+      "newValue": "resolved",
+      "actor": "development-function",
+      "reason": "The pull-request preflight now requires the current production baseline or an explicit none/not-released statement.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-19-REMEDIATION",
+          "title": "Finding 19 remediation evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK development function",
+          "controlledRecordId": "FINDING-SGK-019",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T13:46:11-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-20-RESOLVED-001",
+      "entityId": "FINDING-SGK-020",
+      "dimension": "finding",
+      "previousValue": "open",
+      "newValue": "resolved",
+      "actor": "development-function",
+      "reason": "The tracked Word file is retained without byte changes and explicitly classified as a non-authoritative derivative with controlled-source provenance.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-20-REMEDIATION",
+          "title": "Framework source and repository derivative provenance",
+          "location": "docs/reference/framework-source-provenance.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "FINDING-SGK-020",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "derivativeDigest": "sha256:123c8d5f99aae49e18ddd2336b7d2831d5e72c5d14eabdf701a761e676a0b086"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T13:46:11-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDINGS-13-20-COMPLETE-001",
+      "entityId": "SGK-FINAL-AUDIT-REMEDIATION",
+      "dimension": "work",
+      "previousValue": "in-progress",
+      "newValue": "complete",
+      "actor": "SGK primary agent",
+      "reason": "The approved Findings 13 through 20 corrections and combined validation are complete and ready for owner closeout review.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-13-20-COMPLETE",
+          "title": "Final-audit remediation and validation record",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK development and audit functions",
+          "controlledRecordId": "CHG-SGK-FINDINGS-13-20",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T13:46:11-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINAL-AUDIT-UNBLOCKED-001",
+      "entityId": "sdlc-governance-kit",
+      "dimension": "blocking",
+      "previousValue": true,
+      "newValue": false,
+      "actor": "SGK primary agent",
+      "reason": "The owner-approved Findings 13 through 20 corrections are implemented and validated; owner closeout remains a decision, not an implementation blocker.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINAL-AUDIT-UNBLOCKED",
+          "title": "Final-audit remediation and validation record",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK development and audit functions",
+          "controlledRecordId": "CHG-SGK-FINDINGS-13-20",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T13:46:11-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-RELEASE-GATE-PENDING-001",
+      "entityId": "GATE-RELEASE-SGK-V1-001",
+      "dimension": "gate",
+      "previousValue": "blocked",
+      "newValue": "pending",
+      "actor": "SGK primary agent",
+      "reason": "The unacceptable final-audit findings are remediated; release evidence and decisions are not yet ready, so the canonical gate state is pending.",
+      "controllingRecordId": "CHG-SGK-FINDINGS-13-20",
+      "evidence": [
+        {
+          "id": "REF-SGK-RELEASE-GATE-PENDING",
+          "title": "Final-audit remediation and validation record",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK development and audit functions",
+          "controlledRecordId": "CHG-SGK-FINDINGS-13-20",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T13:46:11-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDINGS-13-20-CLOSEOUT-001",
+      "entityId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "dimension": "decision",
+      "previousValue": "proposed",
+      "newValue": "approved",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner verified the exact recorded remediation, accepted the bounded 1.0.0-dev.6 remediation revision, and directed administrative closure of Findings 13 through 20.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-13-20-CLOSEOUT-DECISION-HISTORY",
+          "title": "Findings 13 through 20 owner closeout decision",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T15:42:04-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDINGS-13-20-ACCEPTED-001",
+      "entityId": "SGK-FINAL-AUDIT-REMEDIATION",
+      "dimension": "acceptance",
+      "previousValue": "complete",
+      "newValue": "accepted",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner accepted the bounded 1.0.0-dev.6 remediation at the exact recorded review-package revision.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-13-20-ACCEPTANCE-HISTORY",
+          "title": "Findings 13 through 20 accepted remediation revision",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T15:42:04-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-13-CLOSED-001",
+      "entityId": "FINDING-SGK-013",
+      "dimension": "finding",
+      "previousValue": "resolved",
+      "newValue": "closed",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner verified the recorded Finding 13 remediation and administratively closed the finding without risk acceptance, deferral, or waiver.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-13-CLOSEOUT-HISTORY",
+          "title": "Finding 13 owner closeout evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T15:42:04-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-14-CLOSED-001",
+      "entityId": "FINDING-SGK-014",
+      "dimension": "finding",
+      "previousValue": "resolved",
+      "newValue": "closed",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner verified the recorded Finding 14 remediation and administratively closed the finding without risk acceptance, deferral, or waiver.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-14-CLOSEOUT-HISTORY",
+          "title": "Finding 14 owner closeout evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T15:42:04-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-15-CLOSED-001",
+      "entityId": "FINDING-SGK-015",
+      "dimension": "finding",
+      "previousValue": "resolved",
+      "newValue": "closed",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner verified the recorded Finding 15 remediation and administratively closed the finding without risk acceptance, deferral, or waiver.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-15-CLOSEOUT-HISTORY",
+          "title": "Finding 15 owner closeout evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T15:42:04-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-16-CLOSED-001",
+      "entityId": "FINDING-SGK-016",
+      "dimension": "finding",
+      "previousValue": "resolved",
+      "newValue": "closed",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner verified the recorded Finding 16 remediation and administratively closed the finding without risk acceptance, deferral, or waiver.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-16-CLOSEOUT-HISTORY",
+          "title": "Finding 16 owner closeout evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T15:42:04-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-17-CLOSED-001",
+      "entityId": "FINDING-SGK-017",
+      "dimension": "finding",
+      "previousValue": "resolved",
+      "newValue": "closed",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner verified the recorded Finding 17 remediation and administratively closed the finding without risk acceptance, deferral, or waiver.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-17-CLOSEOUT-HISTORY",
+          "title": "Finding 17 owner closeout evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T15:42:04-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-18-CLOSED-001",
+      "entityId": "FINDING-SGK-018",
+      "dimension": "finding",
+      "previousValue": "resolved",
+      "newValue": "closed",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner verified the recorded Finding 18 remediation and administratively closed the finding without risk acceptance, deferral, or waiver.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-18-CLOSEOUT-HISTORY",
+          "title": "Finding 18 owner closeout evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T15:42:04-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-19-CLOSED-001",
+      "entityId": "FINDING-SGK-019",
+      "dimension": "finding",
+      "previousValue": "resolved",
+      "newValue": "closed",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner verified the recorded Finding 19 remediation and administratively closed the finding without risk acceptance, deferral, or waiver.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-19-CLOSEOUT-HISTORY",
+          "title": "Finding 19 owner closeout evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T15:42:04-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-20-CLOSED-001",
+      "entityId": "FINDING-SGK-020",
+      "dimension": "finding",
+      "previousValue": "resolved",
+      "newValue": "closed",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner verified the recorded Finding 20 remediation and administratively closed the finding without risk acceptance, deferral, or waiver.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-20-CLOSEOUT-HISTORY",
+          "title": "Finding 20 owner closeout evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T15:42:04-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINAL-AUDIT-GATE-CLOSED-001",
+      "entityId": "GATE-GOV-SGK-FINAL-AUDIT-001",
+      "dimension": "gate",
+      "previousValue": "in-review",
+      "newValue": "satisfied",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner verified the completed audit remediation and closed all eight findings; this governance-gate decision does not authorize release.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINAL-AUDIT-GATE-CLOSEOUT-HISTORY",
+          "title": "Final-audit governance gate closeout evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T15:42:04-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDINGS-13-20-GATE-CLOSED-001",
+      "entityId": "GATE-GOV-SGK-FINDINGS-13-20-REMEDIATION-001",
+      "dimension": "gate",
+      "previousValue": "in-review",
+      "newValue": "satisfied",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner accepted the bounded remediation and satisfied its governance closeout gate; this decision does not satisfy any specialist or release gate.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-REMEDIATION-GATE-CLOSEOUT-HISTORY",
+          "title": "Findings 13 through 20 remediation-gate closeout evidence",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T15:42:04-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-STAGE-7-AUTHORIZATION-001",
+      "entityId": "DEC-SGK-V1-STAGE-7-PR",
+      "dimension": "decision",
+      "previousValue": null,
+      "newValue": "approved",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner authorized Stage 7 state preparation, validation, controlled branch commit and push, pull-request creation, and exact-revision review evidence, with a mandatory stop before merge.",
+      "controllingRecordId": "DEC-SGK-V1-STAGE-7-PR",
+      "evidence": [
+        {
+          "id": "REF-SGK-STAGE-7-AUTHORIZATION-HISTORY",
+          "title": "SGK v1.0 Stage 7 authorization record",
+          "location": "docs/planning/sgk-v1-review/06-final-incorporation-and-release-checklist.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-V1-STAGE-7-PR",
+          "version": "authorized-stage-7-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "acceptedRemediationRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc",
+            "closeoutBaselineRevision": "84e6b8abca2c837cb8d7f23093ddfd8f9e448f08"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T16:25:23-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-STAGE-7-START-001",
+      "entityId": "SGK-V1-STAGE-7-PR",
+      "dimension": "work",
+      "previousValue": "ready",
+      "newValue": "in-progress",
+      "actor": "SGK primary agent",
+      "reason": "Begin the owner-authorized bounded Stage 7 finalization and pull-request review work.",
+      "controllingRecordId": "CHG-SGK-V1-STAGE-7-PR",
+      "evidence": [
+        {
+          "id": "REF-SGK-STAGE-7-START-HISTORY",
+          "title": "SGK v1.0 Stage 7 authorization and execution boundary",
+          "location": "docs/planning/sgk-v1-review/06-final-incorporation-and-release-checklist.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-V1-STAGE-7-PR",
+          "version": "authorized-stage-7-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceBranch": "codex/sgk-v1-review-package",
+            "targetBranch": "main"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T16:25:23-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-STAGE-7-PR-GATE-PENDING-001",
+      "entityId": "GATE-GOV-SGK-STAGE-7-PR-REVIEW-001",
+      "dimension": "gate",
+      "previousValue": "not-assessed",
+      "newValue": "pending",
+      "actor": "SGK primary agent",
+      "reason": "The owner authorized pull-request creation, but the PR and exact review revision do not yet exist.",
+      "controllingRecordId": "CHG-SGK-V1-STAGE-7-PR",
+      "evidence": [
+        {
+          "id": "REF-SGK-STAGE-7-PR-GATE-PENDING-HISTORY",
+          "title": "SGK v1.0 Stage 7 authorization record",
+          "location": "docs/planning/sgk-v1-review/06-final-incorporation-and-release-checklist.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-V1-STAGE-7-PR",
+          "version": "authorized-stage-7-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-09T16:25:23-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-STAGE-7-PR-OPENED-001",
+      "entityId": "SGK-V1-STAGE-7-PR",
+      "dimension": "work",
+      "previousValue": "in-progress",
+      "newValue": "in-review",
+      "actor": "SGK primary agent",
+      "reason": "GitHub pull request 1 was opened from the authorized review branch to main, and the work entered exact-revision review.",
+      "controllingRecordId": "CHG-SGK-V1-STAGE-7-PR",
+      "evidence": [
+        {
+          "id": "REF-SGK-STAGE-7-PR-OPENED-HISTORY",
+          "title": "SGK 1.0.0-dev.6 development revision for review",
+          "location": "https://github.com/dpiersol/sdlc-governance-kit/pull/1",
+          "sourceAuthority": "GitHub repository record",
+          "controlledRecordId": "PR-SGK-V1-001",
+          "version": "opened-head-revision",
+          "digest": null,
+          "access": "private repository pull request",
+          "extensions": {
+            "pullRequestNumber": 1,
+            "openedHeadRevision": "21f33e142887ceb8ffb8a67ca07cb3319a4b2036",
+            "baseRevision": "b7dd1c678b05046d05e6b86c22a9003b887489ff"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T16:35:13-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-STAGE-7-PR-GATE-IN-REVIEW-001",
+      "entityId": "GATE-GOV-SGK-STAGE-7-PR-REVIEW-001",
+      "dimension": "gate",
+      "previousValue": "pending",
+      "newValue": "in-review",
+      "actor": "SGK primary agent",
+      "reason": "Pull request 1 now provides the repository review surface; exact-head validation and accountable review remain required before any merge decision.",
+      "controllingRecordId": "CHG-SGK-V1-STAGE-7-PR",
+      "evidence": [
+        {
+          "id": "REF-SGK-STAGE-7-PR-GATE-IN-REVIEW-HISTORY",
+          "title": "SGK 1.0.0-dev.6 development revision for review",
+          "location": "https://github.com/dpiersol/sdlc-governance-kit/pull/1",
+          "sourceAuthority": "GitHub repository record",
+          "controlledRecordId": "PR-SGK-V1-001",
+          "version": "opened-head-revision",
+          "digest": null,
+          "access": "private repository pull request",
+          "extensions": {
+            "pullRequestNumber": 1,
+            "openedHeadRevision": "21f33e142887ceb8ffb8a67ca07cb3319a4b2036",
+            "baseRevision": "b7dd1c678b05046d05e6b86c22a9003b887489ff"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T16:35:13-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-STAGE-7-MERGE-AUTHORIZATION-001",
+      "entityId": "DEC-SGK-V1-STAGE-7-MERGE",
+      "dimension": "decision",
+      "previousValue": null,
+      "newValue": "approved",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The SGK owner approved PR 1 at exact reviewed head c8e53180f4c5d24654715b3ebb490de7fe8b6847 and authorized only its merge into main; Stage 8 and all candidate, tag, artifact, baseline, publication, release, adoption, training, BuildTracker, and enforcement work remained unauthorized.",
+      "controllingRecordId": "DEC-SGK-V1-STAGE-7-MERGE",
+      "evidence": [
+        {
+          "id": "REF-SGK-STAGE-7-MERGE-AUTHORIZATION-HISTORY",
+          "title": "SGK PR 1 exact-head approval and merge authorization",
+          "location": "https://github.com/dpiersol/sdlc-governance-kit/pull/1",
+          "sourceAuthority": "SGK owner (approval authority) and GitHub repository record",
+          "controlledRecordId": "DEC-SGK-V1-STAGE-7-MERGE",
+          "version": "exact-head-merge-decision",
+          "digest": null,
+          "access": "private repository pull request and originating task record",
+          "extensions": {
+            "pullRequestNumber": 1,
+            "reviewedHeadRevision": "c8e53180f4c5d24654715b3ebb490de7fe8b6847",
+            "preMergeBaseRevision": "b7dd1c678b05046d05e6b86c22a9003b887489ff",
+            "authorizedAction": "merge-reviewed-head-into-main-only",
+            "mergeRevision": "c557f30ac96d7c5c0b2e4ada755bbfa9dac6079f",
+            "mergedAt": "2026-09-09T17:09:01-06:00",
+            "mergedBy": "dpiersol"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T17:09:01-06:00",
+      "extensions": {
+        "timestampBasis": "GitHub owner-executed merge event; the originating task record preserves the preceding exact-head authorization"
+      }
+    },
+    {
+      "id": "STATE-SGK-STAGE-7-PR-GATE-SATISFIED-001",
+      "entityId": "GATE-GOV-SGK-STAGE-7-PR-REVIEW-001",
+      "dimension": "gate",
+      "previousValue": "in-review",
+      "newValue": "satisfied",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner approved the exact reviewed PR head, the guarded merge preserved that head as a parent, and the integrated tree matches the reviewed tree.",
+      "controllingRecordId": "DEC-SGK-V1-STAGE-7-MERGE",
+      "evidence": [
+        {
+          "id": "REF-SGK-STAGE-7-PR-GATE-SATISFIED-HISTORY",
+          "title": "SGK PR 1 review and integration record",
+          "location": "https://github.com/dpiersol/sdlc-governance-kit/pull/1",
+          "sourceAuthority": "SGK owner (approval authority) and GitHub repository record",
+          "controlledRecordId": "DEC-SGK-V1-STAGE-7-MERGE",
+          "version": "merged-revision",
+          "digest": null,
+          "access": "private repository pull request",
+          "extensions": {
+            "pullRequestNumber": 1,
+            "reviewedHeadRevision": "c8e53180f4c5d24654715b3ebb490de7fe8b6847",
+            "preMergeBaseRevision": "b7dd1c678b05046d05e6b86c22a9003b887489ff",
+            "mergeRevision": "c557f30ac96d7c5c0b2e4ada755bbfa9dac6079f",
+            "parentRevisions": [
+              "b7dd1c678b05046d05e6b86c22a9003b887489ff",
+              "c8e53180f4c5d24654715b3ebb490de7fe8b6847"
+            ],
+            "reviewedTree": "3da18ea637d32b47cef131603e55c6e5efc310f6",
+            "integratedTree": "3da18ea637d32b47cef131603e55c6e5efc310f6",
+            "treeMatchesReviewedHead": true
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T17:09:01-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-STAGE-7-STATE-CLOSEOUT-AUTHORIZATION-001",
+      "entityId": "DEC-SGK-V1-STAGE-7-STATE-CLOSEOUT",
+      "dimension": "decision",
+      "previousValue": null,
+      "newValue": "approved",
+      "actor": "SGK owner (approval authority)",
+      "reason": "The owner authorized a state-only Stage 7 closeout branch and pull request to record the exact merge, satisfy the PR-review gate, and mark Stage 7 work complete while preserving every Stage 8 and release boundary.",
+      "controllingRecordId": "DEC-SGK-V1-STAGE-7-STATE-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-STAGE-7-STATE-CLOSEOUT-AUTHORIZATION-HISTORY",
+          "title": "SGK Stage 7 state-only closeout authorization",
+          "location": "docs/planning/sgk-v1-review/06-final-incorporation-and-release-checklist.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-V1-STAGE-7-STATE-CLOSEOUT",
+          "version": "state-only-closeout-authorization",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {
+            "baseRevision": "c557f30ac96d7c5c0b2e4ada755bbfa9dac6079f",
+            "branch": "codex/sgk-stage-7-closeout",
+            "allowedFiles": [
+              "project.json",
+              "docs/planning/sgk-v1-review/06-final-incorporation-and-release-checklist.md"
+            ],
+            "stopBoundary": "before-state-closeout-pr-merge"
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T17:15:19-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-STAGE-7-WORK-COMPLETE-001",
+      "entityId": "SGK-V1-STAGE-7-PR",
+      "dimension": "work",
+      "previousValue": "in-review",
+      "newValue": "complete",
+      "actor": "SGK primary agent",
+      "reason": "PR 1 was merged as c557f30ac96d7c5c0b2e4ada755bbfa9dac6079f, its tree exactly matches the owner-approved head, and post-merge validation passed without beginning Stage 8.",
+      "controllingRecordId": "CHG-SGK-V1-STAGE-7-PR",
+      "evidence": [
+        {
+          "id": "REF-SGK-STAGE-7-WORK-COMPLETE-HISTORY",
+          "title": "SGK PR 1 merge and exact integrated-revision validation",
+          "location": "https://github.com/dpiersol/sdlc-governance-kit/pull/1",
+          "sourceAuthority": "GitHub repository record and SGK development validation",
+          "controlledRecordId": "PR-SGK-V1-001",
+          "version": "c557f30ac96d7c5c0b2e4ada755bbfa9dac6079f",
+          "digest": null,
+          "access": "private repository pull request",
+          "extensions": {
+            "mergeMethod": "merge-commit",
+            "mergedAt": "2026-09-09T17:09:01-06:00",
+            "mergedBy": "dpiersol",
+            "reviewedHeadRevision": "c8e53180f4c5d24654715b3ebb490de7fe8b6847",
+            "preMergeBaseRevision": "b7dd1c678b05046d05e6b86c22a9003b887489ff",
+            "mergeRevision": "c557f30ac96d7c5c0b2e4ada755bbfa9dac6079f",
+            "parentRevisions": [
+              "b7dd1c678b05046d05e6b86c22a9003b887489ff",
+              "c8e53180f4c5d24654715b3ebb490de7fe8b6847"
+            ],
+            "integratedTree": "3da18ea637d32b47cef131603e55c6e5efc310f6",
+            "treeMatchesReviewedHead": true,
+            "validationResult": "passed",
+            "validationCompletedAt": "2026-09-09T17:35:25-06:00",
+            "schemaVersion": "3.0.0",
+            "schemaDigest": "sha256:c75528d6a332cd0e7fd9f7b380ac523ff12a573c9fea9b1b276be4b9ef498651",
+            "validatedIdCount": 143,
+            "validatedMarkdownFileCount": 28,
+            "validatedLocalLinkCount": 43,
+            "tagCreated": false,
+            "releaseCreated": false
+          }
+        }
+      ],
+      "timestamp": "2026-09-09T17:35:25-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-SECURITY-PRIVACY-REVIEW-START-001",
+      "entityId": "SGK-SECURITY-PRIVACY-READINESS",
+      "dimension": "work",
+      "previousValue": "ready",
+      "newValue": "in-progress",
+      "actor": "SGK primary agent",
+      "reason": "Begin the owner-directed security and privacy readiness review after completion of Stage 7 repository integration.",
+      "controllingRecordId": "SGK-REVIEW-10",
+      "evidence": [
+        {
+          "id": "REF-SGK-SECURITY-PRIVACY-REVIEW-START",
+          "title": "SGK v1.0 Security and Privacy Readiness Review",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+          "controlledRecordId": "SGK-REVIEW-10",
+          "version": "active-review-revision",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-10T11:29:33-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-21-DISPOSITION-001",
+      "entityId": "FINDING-SGK-021",
+      "dimension": "decision",
+      "previousValue": "proposed",
+      "newValue": "approved",
+      "actor": "Enterprise AI Manager (SGK owner and approval authority)",
+      "reason": "The Enterprise AI Manager approved Finding 21, identified one combined SGK security/privacy gate under the Enterprise AI Manager's final authority, required applicable CISO, Legal, and other City subject-matter consultation, and directed continued work without creating a blocker.",
+      "controllingRecordId": "DEC-SGK-FINDING-021-DISPOSITION",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-21-DISPOSITION-HISTORY",
+          "title": "Finding 21 authority decision and remediation record",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDING-021-DISPOSITION",
+          "version": "approved-remediation-revision",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-10T11:29:33-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDING-21-RESOLVED-001",
+      "entityId": "FINDING-SGK-021",
+      "dimension": "finding",
+      "previousValue": "in-remediation",
+      "newValue": "resolved",
+      "actor": "SGK primary agent",
+      "reason": "The approved Enterprise AI Manager authority and consultation model was incorporated across the controlled SGK artifacts, one combined pending security/privacy gate was created, the work remained unblocked, and project.json passed strict Schema 3.0.0 validation.",
+      "controllingRecordId": "CHG-SGK-SECURITY-PRIVACY-READINESS",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-21-RESOLUTION-HISTORY",
+          "title": "Finding 21 implementation and validation record",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "SGK development and validation functions",
+          "controlledRecordId": "FINDING-SGK-021",
+          "version": "1.0.0-dev.7",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "validationResult": "passed",
+            "schemaVersion": "3.0.0",
+            "blockingState": false,
+            "securityPrivacyGateState": "pending"
+          }
+        }
+      ],
+      "timestamp": "2026-09-10T12:00:52-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDINGS-22-28-DISPOSITION-001",
+      "entityId": "SGK-FINDINGS-022-028",
+      "dimension": "decision",
+      "previousValue": "proposed",
+      "newValue": "approved",
+      "actor": "Enterprise AI Manager (SGK owner and approval authority)",
+      "reason": "The Enterprise AI Manager approved Findings 22 through 28 as a bounded NOW remediation batch, directed the five NIST principles to be day-one SGK guidance, and required complete official copies in the appendix.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-022-028-DISPOSITION",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-22-28-DISPOSITION-HISTORY",
+          "title": "Findings 22 through 28 owner disposition and bounded implementation record",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-022-028-DISPOSITION",
+          "version": "approved-remediation-revision",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {
+            "disposition": "NOW",
+            "appendix": "docs/appendices/nist/README.md"
+          }
+        }
+      ],
+      "timestamp": "2026-09-10T14:23:13-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDINGS-22-28-RESOLVED-001",
+      "entityId": "SGK-FINDINGS-022-028",
+      "dimension": "finding",
+      "previousValue": "in-remediation",
+      "newValue": "resolved",
+      "actor": "SGK primary agent",
+      "reason": "The approved NIST baseline, threat and privacy risk modeling, secure development, supply-chain, verification, vulnerability-management, AI, release, and operations controls were incorporated into existing SGK artifacts; all five official PDFs and digests were added to the controlled appendix and validation passed.",
+      "controllingRecordId": "CHG-SGK-SECURITY-PRIVACY-READINESS",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-22-28-RESOLUTION-HISTORY",
+          "title": "Findings 22 through 28 integration and validation evidence",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "SGK development and validation functions",
+          "controlledRecordId": "SGK-FINDINGS-022-028",
+          "version": "1.0.0-dev.7",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "schemaVersion": "3.0.0",
+            "appendixIntegrityManifest": "docs/appendices/nist/SHA256SUMS",
+            "securityPrivacyGateState": "pending",
+            "stage8Authorized": false
+          }
+        }
+      ],
+      "timestamp": "2026-09-10T14:40:08-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-FINDINGS-22-28-CLOSED-001",
+      "entityId": "SGK-FINDINGS-022-028",
+      "dimension": "finding",
+      "previousValue": "resolved",
+      "newValue": "closed",
+      "actor": "Enterprise AI Manager (SGK owner and approval authority)",
+      "reason": "The Enterprise AI Manager reviewed and approved the exact 1.0.0-dev.7 remediation, accepted the integrated NIST appendix and controls, and administratively closed Findings 22 through 28 without satisfying the combined security/privacy gate or authorizing Stage 8.",
+      "controllingRecordId": "DEC-SGK-FINDINGS-022-028-CLOSEOUT",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-22-28-CLOSEOUT-HISTORY",
+          "title": "Findings 22 through 28 owner approval and closeout",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-022-028-CLOSEOUT",
+          "version": "owner-approved-closeout",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {
+            "acceptedDevelopmentVersion": "1.0.0-dev.7",
+            "securityPrivacyGateState": "pending",
+            "stage8Authorized": false
+          }
+        }
+      ],
+      "timestamp": "2026-09-10T16:03:50-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-DISTRIBUTION-CLASSIFICATION-APPROVED-001",
+      "entityId": "sdlc-governance-kit",
+      "dimension": "decision",
+      "previousValue": "proposed",
+      "newValue": "approved",
+      "actor": "Enterprise AI Manager (SGK owner and classification authority)",
+      "reason": "The Enterprise AI Manager approved Public as the SGK distribution content classification, subject to mapping to the exact City-equivalent label if an authoritative City vocabulary differs, without authorizing publication.",
+      "controllingRecordId": "DEC-SGK-DISTRIBUTION-CLASSIFICATION-001",
+      "evidence": [
+        {
+          "id": "REF-SGK-DISTRIBUTION-CLASSIFICATION-HISTORY",
+          "title": "SGK distribution Public classification decision",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and classification authority)",
+          "controlledRecordId": "DEC-SGK-DISTRIBUTION-CLASSIFICATION-001",
+          "version": "approved-decision",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {
+            "classification": "Public",
+            "publicationAuthorized": false,
+            "securityPrivacyGateState": "pending"
+          }
+        }
+      ],
+      "timestamp": "2026-09-10T16:08:26-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-CONSULTATION-PACKAGE-IN-REVIEW-001",
+      "entityId": "SGK-REVIEW-11",
+      "dimension": "work",
+      "previousValue": "draft",
+      "newValue": "in-review",
+      "actor": "SGK primary agent",
+      "reason": "The user-authorized one-time CISO and Legal consultation package was drafted with separated review scopes, response records, authority boundaries, exact-revision requirements, and a transmittal message, and is ready for Enterprise AI Manager review before issue.",
+      "controllingRecordId": "CHG-SGK-SECURITY-PRIVACY-READINESS",
+      "evidence": [
+        {
+          "id": "REF-SGK-CONSULTATION-PACKAGE-IN-REVIEW",
+          "title": "SGK v1.0 CISO and Legal Consultation Package",
+          "location": "docs/planning/sgk-v1-review/11-security-privacy-consultation-package.md",
+          "sourceAuthority": "SGK security/privacy review function",
+          "controlledRecordId": "SGK-REVIEW-11",
+          "version": "draft-1",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "issued": false,
+            "exactConsultationRevision": null,
+            "securityPrivacyGateState": "pending"
+          }
+        }
+      ],
+      "timestamp": "2026-09-10T16:18:53-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-CONSULTATION-PACKAGE-APPROVED-001",
+      "entityId": "SGK-REVIEW-11",
+      "dimension": "decision",
+      "previousValue": "proposed",
+      "newValue": "approved",
+      "actor": "Enterprise AI Manager (SGK owner and final approval authority)",
+      "reason": "The Enterprise AI Manager approved the CISO and Legal consultation package for controlled content commit and subsequent state-only binding before issue.",
+      "controllingRecordId": "DEC-SGK-CONSULTATION-PACKAGE-APPROVAL-001",
+      "evidence": [
+        {
+          "id": "REF-SGK-CONSULTATION-PACKAGE-APPROVAL",
+          "title": "SGK v1.0 CISO and Legal Consultation Package owner approval",
+          "location": "docs/planning/sgk-v1-review/11-security-privacy-consultation-package.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and final approval authority)",
+          "controlledRecordId": "DEC-SGK-CONSULTATION-PACKAGE-APPROVAL-001",
+          "version": "owner-approved-unbound",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {
+            "issued": false,
+            "exactConsultationRevision": null,
+            "securityPrivacyGateState": "pending",
+            "stage8Authorized": false
+          }
+        }
+      ],
+      "timestamp": "2026-09-10T17:17:37-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-CONSULTATION-REVISION-BOUND-001",
+      "entityId": "SGK-REVIEW-11",
+      "dimension": "work",
+      "previousValue": "in-review",
+      "newValue": "ready",
+      "actor": "SGK primary agent",
+      "reason": "The approved consultation package was bound to the immutable consultation-content commit through a subsequent state-only record; the package is ready for controlled issue after the owner sets the response date.",
+      "controllingRecordId": "DEC-SGK-CONSULTATION-PACKAGE-APPROVAL-001",
+      "evidence": [
+        {
+          "id": "REF-SGK-CONSULTATION-REVISION-BOUND",
+          "title": "SGK v1.0 consultation content revision binding",
+          "location": "docs/planning/sgk-v1-review/11-security-privacy-consultation-package.md",
+          "sourceAuthority": "SGK development and project-state functions",
+          "controlledRecordId": "SGK-REVIEW-11",
+          "version": "1e59d4eb8eb3135888570465e6fd1f6f47c36580",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "exactConsultationRevision": "1e59d4eb8eb3135888570465e6fd1f6f47c36580",
+            "contentTree": "923f3a064cc185fb38512d7103cb014130ee9124",
+            "bindingMethod": "subsequent-state-only-commit",
+            "issued": false,
+            "securityPrivacyGateState": "pending",
+            "releaseGateState": "pending",
+            "stage8Authorized": false
+          }
+        }
+      ],
+      "timestamp": "2026-09-10T23:25:00-06:00",
+      "extensions": {}
+    },
+    {
+      "id": "STATE-SGK-PUBLICATION-AUTHORIZATION-001",
+      "entityId": "CHG-SGK-PUBLICATION-001",
+      "dimension": "decision",
+      "previousValue": null,
+      "newValue": "approved",
+      "actor": "Enterprise AI Manager",
+      "reason": "Owner authorized the complete publication and invited-reviewer service, with consultation as separate follow-up and external references linked instead of embedded.",
+      "controllingRecordId": "CHG-SGK-PUBLICATION-001",
+      "evidence": [
+        {
+          "id": "REF-SGK-PUBLICATION-AUTHORIZATION-HISTORY",
+          "title": "SGK publication closeout and validation evidence",
+          "location": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+          "sourceAuthority": "SGK primary agent; owner decisions attributed separately",
+          "controlledRecordId": "CHG-SGK-PUBLICATION-001",
+          "version": "1.0.0-dev.8",
+          "digest": null,
+          "access": "repository and originating task",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-11T17:48:40.655Z",
+      "extensions": {
+        "timestampBasis": "Owner instruction recorded during implementation; not the original message time"
+      }
+    },
+    {
+      "id": "STATE-SGK-PUBLICATION-REVIEW-001",
+      "entityId": "CHG-SGK-PUBLICATION-001",
+      "dimension": "work",
+      "previousValue": "in-progress",
+      "newValue": "in-review",
+      "actor": "Codex primary agent",
+      "reason": "Complete handbook and private review service implemented and verified; owner edition review remains distinct from final release authorization.",
+      "controllingRecordId": "CHG-SGK-PUBLICATION-001",
+      "evidence": [
+        {
+          "id": "REF-SGK-PUBLICATION-IMPLEMENTATION-HISTORY",
+          "title": "SGK publication closeout and validation evidence",
+          "location": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+          "sourceAuthority": "SGK primary agent; owner decisions attributed separately",
+          "controlledRecordId": "CHG-SGK-PUBLICATION-001",
+          "version": "1.0.0-dev.8",
+          "digest": null,
+          "access": "repository and originating task",
+          "extensions": {}
+        }
+      ],
+      "timestamp": "2026-09-11T18:50:21.909325+00:00",
+      "extensions": {
+        "previousLifecycleStage": "development",
+        "currentLifecycleStage": "specialist-review",
+        "publishedReviewEdition": true,
+        "immutableSgkReleaseCreated": false
+      }
+    }
+  ],
+  "summary": {
+    "outcome": "A small, coherent, tool-neutral development operating system that developers and AI agents can follow.",
+    "accountableOwner": "Enterprise AI Manager",
+    "currentDistributionBaseline": null,
+    "currentProductionBaseline": null,
+    "activeTargetRelease": "1.0.0",
+    "lifecycleStage": "specialist-review",
+    "workStatus": "in-review",
+    "healthState": "unknown",
+    "planComparisonState": "not-baselined",
+    "progressPercent": null,
+    "nextMilestone": "Enterprise AI Manager review of the completed publication edition and exact release evidence",
+    "nextRequiredGateOrDecision": "Owner edition review, then exact-candidate acceptance and separate final release authorization; consultation remains separate follow-up",
+    "activeBlockerIds": [],
+    "decisionsRequired": [
+      {
+        "id": "DEC-SGK-PUBLICATION-REVIEW-001",
+        "decision": "Review the completed handbook and private website before immutable SGK release closeout.",
+        "owner": "Enterprise AI Manager",
+        "state": "proposed",
+        "scopeId": "CHG-SGK-PUBLICATION-001",
+        "source": {
+          "id": "REF-SGK-PUBLICATION-OWNER-REVIEW",
+          "title": "SGK publication closeout and validation evidence",
+          "location": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+          "sourceAuthority": "SGK primary agent; owner decisions attributed separately",
+          "controlledRecordId": "CHG-SGK-PUBLICATION-001",
+          "version": "1.0.0-dev.8",
+          "digest": null,
+          "access": "repository and originating task",
+          "extensions": {}
+        },
+        "identifiedAt": "2026-09-11T18:50:21.909325+00:00",
+        "requiredBy": null,
+        "extensions": {}
+      }
+    ],
+    "lastUpdated": "2026-09-11T18:50:21.909325+00:00",
+    "extensions": {}
+  },
+  "blocking": {
+    "isBlocked": false,
+    "blockers": [],
+    "extensions": {}
+  },
+  "health": {
+    "state": "unknown",
+    "reason": "Formal project health has not been assessed against an approved plan baseline.",
+    "evidence": [],
+    "assessedBy": null,
+    "assessedAt": null,
+    "correctiveAction": null,
+    "extensions": {}
+  },
+  "plan": {
+    "baselines": [],
+    "activeBaselineId": null,
+    "forecast": {
+      "start": null,
+      "finish": null
+    },
+    "actual": {
+      "start": null,
+      "finish": null
+    },
+    "comparisonState": "not-baselined",
+    "varianceDays": null,
+    "toleranceDays": null,
+    "assessedAt": null,
+    "extensions": {}
+  },
+  "progress": {
+    "percentComplete": null,
+    "progressBasis": null,
+    "completedUnits": null,
+    "totalUnits": null,
+    "measuredAt": null,
+    "extensions": {}
+  },
+  "authorities": {
+    "governance": {
+      "function": "governance",
+      "accountableParty": "Enterprise AI Manager",
+      "delegatedParty": null,
+      "decisionScope": "Final approval of all SGK authorizations for SGK itself, including content, policy, operating model, project state, exceptions, amendments, candidate acceptance, and distribution authorization, with required subject-matter consultation and controlling-law boundaries",
+      "effectiveAt": "2026-09-10T11:29:33-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-APPROVAL-AUTHORITY",
+          "title": "SGK owner approval-authority declaration",
+          "location": "docs/planning/sgk-v1-review/05-cross-document-readiness-audit.md",
+          "sourceAuthority": "SGK owner",
+          "controlledRecordId": "DEC-SGK-SECTION-5-DISPOSITION",
+          "version": "approved-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        },
+        {
+          "id": "REF-SGK-ENTERPRISE-AI-MANAGER-AUTHORITY",
+          "title": "Enterprise AI Manager SGK authorization and consultation decision",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDING-021-DISPOSITION",
+          "version": "approved-remediation-revision",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {
+            "authorityBasis": "Enterprise AI Manager organizational assignment and SGK owner declaration",
+            "consultationModel": "CISO, Legal, and other City subject-matter authorities as materially applicable; consultation informs but does not transfer final SGK authority"
+          }
+        }
+      ],
+      "extensions": {}
+    },
+    "product": {
+      "function": "product",
+      "accountableParty": "Enterprise AI Manager",
+      "delegatedParty": null,
+      "decisionScope": "SGK outcome, scope, requirements, and acceptance",
+      "effectiveAt": "2026-09-10T11:29:33-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-PRODUCT-AUTHORITY-20260910",
+          "title": "Enterprise AI Manager SGK authorization and consultation decision",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDING-021-DISPOSITION",
+          "version": "approved-remediation-revision",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {}
+        }
+      ],
+      "extensions": {}
+    },
+    "architecture": {
+      "function": "architecture",
+      "accountableParty": "Enterprise AI Manager",
+      "delegatedParty": null,
+      "decisionScope": "SGK repository architecture and technical boundaries",
+      "effectiveAt": "2026-09-10T11:29:33-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-ARCHITECTURE-AUTHORITY-20260910",
+          "title": "Enterprise AI Manager SGK authorization and consultation decision",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDING-021-DISPOSITION",
+          "version": "approved-remediation-revision",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {}
+        }
+      ],
+      "extensions": {}
+    },
+    "development": {
+      "function": "development",
+      "accountableParty": "Enterprise AI Manager",
+      "delegatedParty": null,
+      "decisionScope": "Implementation within approved SGK scope",
+      "effectiveAt": "2026-09-11T17:48:40.655Z",
+      "evidence": [
+        {
+          "id": "REF-SGK-PUBLICATION-DEVELOPMENT-AUTHORITY",
+          "title": "Owner authorization for SGK publication and review",
+          "location": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+          "sourceAuthority": "Enterprise AI Manager",
+          "controlledRecordId": "CHG-SGK-PUBLICATION-001",
+          "version": "1.0.0-dev.8",
+          "digest": null,
+          "access": "repository and originating task",
+          "extensions": {
+            "timestampBasis": "Owner instruction recorded during implementation; not the original message time"
+          }
+        }
+      ],
+      "extensions": {
+        "executionBoundary": "Codex supplies implementation and sequential validation evidence; no independent human review or delegated approval authority is implied."
+      }
+    },
+    "qa": {
+      "function": "qa",
+      "accountableParty": "Enterprise AI Manager",
+      "delegatedParty": null,
+      "decisionScope": "SGK validation scope, evidence, findings, and QA recommendation",
+      "effectiveAt": "2026-09-11T17:48:40.655Z",
+      "evidence": [
+        {
+          "id": "REF-SGK-PUBLICATION-QA-AUTHORITY",
+          "title": "Owner authorization for SGK publication and review",
+          "location": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+          "sourceAuthority": "Enterprise AI Manager",
+          "controlledRecordId": "CHG-SGK-PUBLICATION-001",
+          "version": "1.0.0-dev.8",
+          "digest": null,
+          "access": "repository and originating task",
+          "extensions": {
+            "timestampBasis": "Owner instruction recorded during implementation; not the original message time"
+          }
+        }
+      ],
+      "extensions": {
+        "executionBoundary": "Codex supplies implementation and sequential validation evidence; no independent human review or delegated approval authority is implied."
+      }
+    },
+    "securityPrivacy": {
+      "function": "security-privacy",
+      "accountableParty": "Enterprise AI Manager",
+      "delegatedParty": null,
+      "decisionScope": "Final SGK security/privacy applicability, evidence disposition, exceptions, risk decisions within assigned authority, and combined gate decisions, in consultation with CISO, Legal, or other applicable City subject-matter authorities. The owner-directed SGK publication consultation proceeds as a separate follow-up, not a build blocker; controlling law and City policy remain binding.",
+      "effectiveAt": "2026-09-10T11:29:33-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-SECURITY-PRIVACY-AUTHORITY-20260910",
+          "title": "Finding 21 security/privacy authority decision",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDING-021-DISPOSITION",
+          "version": "approved-remediation-revision",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {
+            "gateModel": "combined-security-privacy",
+            "requiredConsultation": [
+              "CISO for material cybersecurity matters",
+              "Legal for material privacy, legal, records, regulatory, or disclosure matters",
+              "Other City subject-matter authorities when their assigned responsibilities are materially implicated"
+            ]
+          }
+        }
+      ],
+      "extensions": {
+        "publicationConsultationSequencing": "docs/planning/sgk-v1-review/12-publication-closeout.md"
+      }
+    },
+    "uxAccessibility": {
+      "function": "ux-accessibility",
+      "accountableParty": "Enterprise AI Manager",
+      "delegatedParty": null,
+      "decisionScope": "Usability and accessibility applicability and review",
+      "effectiveAt": "2026-09-11T17:48:40.655Z",
+      "evidence": [
+        {
+          "id": "REF-SGK-PUBLICATION-UXACCESSIBILITY-AUTHORITY",
+          "title": "Owner authorization for SGK publication and review",
+          "location": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+          "sourceAuthority": "Enterprise AI Manager",
+          "controlledRecordId": "CHG-SGK-PUBLICATION-001",
+          "version": "1.0.0-dev.8",
+          "digest": null,
+          "access": "repository and originating task",
+          "extensions": {
+            "timestampBasis": "Owner instruction recorded during implementation; not the original message time"
+          }
+        }
+      ],
+      "extensions": {
+        "executionBoundary": "Codex supplies implementation and sequential validation evidence; no independent human review or delegated approval authority is implied."
+      }
+    },
+    "documentation": {
+      "function": "documentation",
+      "accountableParty": "Enterprise AI Manager",
+      "delegatedParty": null,
+      "decisionScope": "SGK documentation completeness and controlled references",
+      "effectiveAt": "2026-09-11T17:48:40.655Z",
+      "evidence": [
+        {
+          "id": "REF-SGK-PUBLICATION-DOCUMENTATION-AUTHORITY",
+          "title": "Owner authorization for SGK publication and review",
+          "location": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+          "sourceAuthority": "Enterprise AI Manager",
+          "controlledRecordId": "CHG-SGK-PUBLICATION-001",
+          "version": "1.0.0-dev.8",
+          "digest": null,
+          "access": "repository and originating task",
+          "extensions": {
+            "timestampBasis": "Owner instruction recorded during implementation; not the original message time"
+          }
+        }
+      ],
+      "extensions": {
+        "executionBoundary": "Codex supplies implementation and sequential validation evidence; no independent human review or delegated approval authority is implied."
+      }
+    },
+    "release": {
+      "function": "release",
+      "accountableParty": "Enterprise AI Manager",
+      "delegatedParty": null,
+      "decisionScope": "SGK candidate and final distribution release authorization",
+      "effectiveAt": "2026-09-10T11:29:33-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-RELEASE-AUTHORITY-20260910",
+          "title": "Enterprise AI Manager SGK authorization and consultation decision",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDING-021-DISPOSITION",
+          "version": "approved-remediation-revision",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {}
+        }
+      ],
+      "extensions": {}
+    },
+    "operations": {
+      "function": "operations",
+      "accountableParty": "Enterprise AI Manager",
+      "delegatedParty": null,
+      "decisionScope": "Published SGK distribution ownership and operational support",
+      "effectiveAt": "2026-09-11T17:48:40.655Z",
+      "evidence": [
+        {
+          "id": "REF-SGK-PUBLICATION-OPERATIONS-AUTHORITY",
+          "title": "Owner authorization for SGK publication and review",
+          "location": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+          "sourceAuthority": "Enterprise AI Manager",
+          "controlledRecordId": "CHG-SGK-PUBLICATION-001",
+          "version": "1.0.0-dev.8",
+          "digest": null,
+          "access": "repository and originating task",
+          "extensions": {
+            "timestampBasis": "Owner instruction recorded during implementation; not the original message time"
+          }
+        }
+      ],
+      "extensions": {
+        "executionBoundary": "Codex supplies implementation and sequential validation evidence; no independent human review or delegated approval authority is implied."
+      }
+    },
+    "additional": [],
+    "extensions": {}
+  },
+  "compliance": {
+    "references": [
+      {
+        "id": "COM-SGK-NIST-CSF-2",
+        "category": "security",
+        "applicability": "applicable",
+        "owner": "Enterprise AI Manager",
+        "source": {
+          "id": "REF-SGK-NIST-CSF-2",
+          "title": "NIST Cybersecurity Framework 2.0 (NIST CSWP 29)",
+          "location": "docs/appendices/nist/NIST.CSWP.29.pdf",
+          "sourceAuthority": "National Institute of Standards and Technology",
+          "controlledRecordId": "NIST-CSWP-29",
+          "version": "2.0 final",
+          "digest": "sha256:3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c",
+          "access": "repository appendix and official NIST publication page",
+          "extensions": {
+            "published": "2024-02-26",
+            "officialPage": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final"
+          }
+        },
+        "assessedAt": "2026-09-10T14:23:13-06:00",
+        "extensions": {
+          "applicationMode": "core-reference-baseline",
+          "outcomes": ["govern", "identify", "protect", "detect", "respond", "recover"]
+        }
+      },
+      {
+        "id": "COM-SGK-NIST-SSDF-1-1",
+        "category": "security",
+        "applicability": "applicable",
+        "owner": "Enterprise AI Manager",
+        "source": {
+          "id": "REF-SGK-NIST-SSDF-1-1",
+          "title": "NIST SP 800-218 Secure Software Development Framework 1.1",
+          "location": "docs/appendices/nist/NIST.SP.800-218.pdf",
+          "sourceAuthority": "National Institute of Standards and Technology",
+          "controlledRecordId": "NIST-SP-800-218",
+          "version": "1.1 final",
+          "digest": "sha256:617746e553a9e2da49bfbd4eef0dfc3094758a39b869314e4173ac36605cde22",
+          "access": "repository appendix and official NIST publication page",
+          "extensions": {
+            "published": "2022-02",
+            "officialPage": "https://csrc.nist.gov/pubs/sp/800/218/final"
+          }
+        },
+        "assessedAt": "2026-09-10T14:23:13-06:00",
+        "extensions": {
+          "applicationMode": "core-reference-baseline",
+          "practiceGroups": ["prepare-the-organization", "protect-the-software", "produce-well-secured-software", "respond-to-vulnerabilities"]
+        }
+      },
+      {
+        "id": "COM-SGK-NIST-PRIVACY-1",
+        "category": "privacy",
+        "applicability": "applicable",
+        "owner": "Enterprise AI Manager",
+        "source": {
+          "id": "REF-SGK-NIST-PRIVACY-1",
+          "title": "NIST Privacy Framework 1.0 (NIST CSWP 10)",
+          "location": "docs/appendices/nist/NIST.CSWP.01162020.pdf",
+          "sourceAuthority": "National Institute of Standards and Technology",
+          "controlledRecordId": "NIST-CSWP-10",
+          "version": "1.0 final",
+          "digest": "sha256:58e1f2373e1c8a5782f7ddfce677fa9fc15e2d920ec0ab97ee754697e91bc2f0",
+          "access": "repository appendix and official NIST publication page",
+          "extensions": {
+            "published": "2020-01-16",
+            "officialPage": "https://csrc.nist.gov/pubs/cswp/10/nist-privacy-framework-version-10/final"
+          }
+        },
+        "assessedAt": "2026-09-10T14:23:13-06:00",
+        "extensions": {
+          "applicationMode": "core-reference-baseline",
+          "outcomes": ["identify-p", "govern-p", "control-p", "communicate-p", "protect-p"]
+        }
+      },
+      {
+        "id": "COM-SGK-NIST-SP-800-218A",
+        "category": "security",
+        "applicability": "applicable",
+        "owner": "Enterprise AI Manager",
+        "source": {
+          "id": "REF-SGK-NIST-SP-800-218A",
+          "title": "NIST SP 800-218A Generative AI and Dual-Use Foundation Model SSDF Community Profile",
+          "location": "docs/appendices/nist/NIST.SP.800-218A.pdf",
+          "sourceAuthority": "National Institute of Standards and Technology",
+          "controlledRecordId": "NIST-SP-800-218A",
+          "version": "final",
+          "digest": "sha256:e088c8bc75716824dae7c36a987f408364638561d381ed001b5c12254a7b10d8",
+          "access": "repository appendix and official NIST publication page",
+          "extensions": {
+            "published": "2024-07",
+            "officialPage": "https://csrc.nist.gov/pubs/sp/800/218/a/final"
+          }
+        },
+        "assessedAt": "2026-09-10T14:23:13-06:00",
+        "extensions": {
+          "applicationMode": "mandatory-project-applicability-assessment",
+          "trigger": "The delivered project develops, integrates, or acquires an applicable AI model or AI system.",
+          "clarification": "AI-assisted coding alone does not automatically trigger the delivered-system profile."
+        }
+      },
+      {
+        "id": "COM-SGK-NIST-SP-800-204D",
+        "category": "security",
+        "applicability": "applicable",
+        "owner": "Enterprise AI Manager",
+        "source": {
+          "id": "REF-SGK-NIST-SP-800-204D",
+          "title": "NIST SP 800-204D Software Supply Chain Security in DevSecOps CI/CD Pipelines",
+          "location": "docs/appendices/nist/NIST.SP.800-204D.pdf",
+          "sourceAuthority": "National Institute of Standards and Technology",
+          "controlledRecordId": "NIST-SP-800-204D",
+          "version": "final",
+          "digest": "sha256:74e404d98c9dd74722b678246e5127ffeede71c4b80d0c631c995650128174e8",
+          "access": "repository appendix and official NIST publication page",
+          "extensions": {
+            "published": "2024-02",
+            "officialPage": "https://csrc.nist.gov/pubs/sp/800/204/d/final"
+          }
+        },
+        "assessedAt": "2026-09-10T14:23:13-06:00",
+        "extensions": {
+          "applicationMode": "mandatory-project-applicability-assessment",
+          "trigger": "Software components, repositories, build services, artifact systems, dependencies, or CI/CD are used."
+        }
+      },
+      {
+        "id": "COM-SGK-CITY-ADOPTION",
+        "category": "city-policy",
+        "applicability": "not-assessed",
+        "owner": "City adoption authority",
+        "source": null,
+        "assessedAt": null,
+        "extensions": {
+          "status": "pre-adoption",
+          "condition": "Formal City policy values and applicability require a separate controlled adoption decision."
+        }
+      }
+    ],
+    "extensions": {}
+  },
+  "security": {
+    "classification": "Public",
+    "classificationAuthority": "Enterprise AI Manager",
+    "baselineReference": {
+      "id": "REF-SGK-NIST-SECURITY-PRIVACY-BASELINE-20260910",
+      "title": "SGK controlled NIST security and privacy reference baseline",
+      "location": "docs/appendices/nist/README.md",
+      "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+      "controlledRecordId": "SGK-NIST-BASELINE-20260910",
+      "version": "approved-2026-09-10",
+      "digest": null,
+      "access": "repository appendix",
+      "extensions": {
+        "digestManifest": "docs/appendices/nist/SHA256SUMS",
+        "decisionId": "DEC-SGK-FINDINGS-022-028-DISPOSITION"
+      }
+    },
+    "owner": "Enterprise AI Manager",
+    "reviewState": "pending",
+    "extensions": {
+      "baselineProfile": {
+        "id": "SGK-NIST-BASELINE-20260910",
+        "status": "approved-reference-baseline",
+        "approvedBy": "Enterprise AI Manager",
+        "approvedAt": "2026-09-10T14:23:13-06:00",
+        "appendix": "docs/appendices/nist/README.md",
+        "digestManifest": "docs/appendices/nist/SHA256SUMS",
+        "coreReferences": [
+          "NIST-CSF-2.0",
+          "NIST-SSDF-1.1",
+          "NIST-PRIVACY-FRAMEWORK-1.0"
+        ],
+        "mandatoryApplicabilityAssessments": [
+          "NIST-SP-800-218A",
+          "NIST-SP-800-204D"
+        ],
+        "implementationBoundary": "Applicable outcomes and practices are tailored and traced to project controls and evidence; reference adoption alone does not establish compliance or gate satisfaction."
+      },
+      "classificationDecision": {
+        "id": "DEC-SGK-DISTRIBUTION-CLASSIFICATION-001",
+        "classification": "Public",
+        "scope": "SGK distribution content",
+        "decidedBy": "Enterprise AI Manager",
+        "decidedAt": "2026-09-10T16:08:26-06:00",
+        "rationale": "The intended distribution contains governance policy, rules, templates, and public NIST publications and is not intended to contain credentials, personal information, confidential operational data, vulnerability details, or protected City-system information.",
+        "publicationAuthorized": false,
+        "cityVocabularyMapping": "Map Public to the exact equivalent label if an authoritative City classification vocabulary supplies a different term."
+      }
+    }
+  },
+  "delivery": {
+    "requiredValidation": [
+      {
+        "id": "VAL-SGK-PROJECT-JSON-SCHEMA",
+        "type": "schema-conformance",
+        "requirementOrRisk": "The SGK project.json must conform to the bundled SemVer-profile schema 3.0.0, including release-event identity and current distribution/production baseline contracts, without treating conformance as governance approval.",
+        "responsibleFunction": "qa",
+        "state": "passed",
+        "environmentId": null,
+        "evidence": [
+          {
+            "id": "REF-SGK-SCHEMA-VALIDATION-20260909",
+            "title": "SGK project.json schema-conformance validation",
+            "location": "project.json",
+            "sourceAuthority": "QA function",
+            "controlledRecordId": "VAL-SGK-PROJECT-JSON-SCHEMA",
+            "version": "schema-3.0.0",
+            "digest": null,
+            "access": "repository and recorded validation result",
+            "extensions": {
+              "validator": "ajv-cli",
+              "validatorVersion": "5.0.0",
+              "formatExtension": "ajv-formats 3.0.1",
+              "schemaDialect": "https://json-schema.org/draft/2020-12/schema",
+              "strictUnionTypeMode": "allow-union-types",
+              "schemaDigest": "sha256:c75528d6a332cd0e7fd9f7b380ac523ff12a573c9fea9b1b276be4b9ef498651",
+              "positiveResult": "project.json valid",
+              "positiveCases": [
+                "current planned distribution release",
+                "candidate with complete candidate identity",
+                "authorized with candidate identity and release authority",
+                "released distribution with current distribution baseline",
+                "released runtime with current production baseline",
+                "released hybrid with both current baselines",
+                "planned next release retaining an existing distribution baseline",
+                "rolled-back first runtime promotion retaining candidate identity and authorization with no completed event or prior production baseline",
+                "superseded distribution retaining event identity and a current distribution baseline",
+                "candidate with scheme-qualified non-Git source revision"
+              ],
+              "structuralBoundaryCase": "Mismatched target, candidate version, candidate tag, and summary baseline values remain structurally valid because portable JSON Schema cannot compare sibling values; accountable Release Rules verification is required.",
+              "negativeCases": [
+                "noncanonical work status rejected",
+                "unexpected field rejected",
+                "satisfied gate without evidence rejected",
+                "lifecycle and framework phase mismatch rejected",
+                "completed work without approved readiness rejected",
+                "candidate state with null candidate identity rejected",
+                "planned state with populated candidate identity rejected",
+                "normal version used as candidate version rejected",
+                "final tag used as candidate tag rejected",
+                "short bare source revision rejected",
+                "non-SHA-256 artifact digest rejected",
+                "candidate artifact without format rejected",
+                "candidate record without location rejected",
+                "candidate state with release authority and timestamp rejected",
+                "authorized state with null authority and timestamp rejected",
+                "released state with null final identity rejected",
+                "prerelease tag used as final tag rejected",
+                "released distribution without current distribution baseline rejected",
+                "released runtime without current production baseline rejected",
+                "released hybrid without current distribution baseline rejected",
+                "released hybrid without current production baseline rejected",
+                "null distribution baseline with populated location rejected",
+                "distribution baseline without required metadata rejected",
+                "not-released production state with populated baseline metadata rejected",
+                "prerelease production baseline rejected",
+                "prerelease summary production baseline rejected",
+                "prerelease summary distribution baseline rejected",
+                "prerelease release target rejected",
+                "prerelease authorized-work target rejected",
+                "prerelease summary target rejected",
+                "prerelease gate target rejected",
+                "numeric prerelease identifier with a leading zero rejected",
+                "non-SemVer scheme label rejected by the bundled profile",
+                "not-planned release with a release type rejected",
+                "planned release without a release type rejected",
+                "rolled-back release without retained identities and authorization rejected",
+                "superseded distribution without current baseline rejected",
+                "nonstandard tag format rejected",
+                "nonstandard commit convention rejected",
+                "mutable released-version policy rejected"
+              ],
+              "knownLimitation": "Portable JSON Schema Draft 2020-12 validates field formats, state-dependent presence, and applicable baseline population but cannot compare target, candidate, distribution, production, and summary values for semantic equality or resolve repository tags, revisions, records, and artifact bytes; the Release Rules require accountable verification."
+            }
+          }
+        ],
+        "resultAt": "2026-09-09T17:35:25-06:00",
+        "limitations": [
+          "Schema validation cannot establish truth, evidence sufficiency, approval authority, gate satisfaction, risk acceptance, or release authorization.",
+          "Portable JSON Schema Draft 2020-12 cannot enforce semantic equality among target, candidate, distribution, production, and summary values or verify external repository, controlled-record, and artifact identity; accountable review under the Release Rules remains required."
+        ],
+        "controllingGateId": "GATE-GOV-SGK-FINDINGS-13-20-REMEDIATION-001",
+        "extensions": {}
+      },
+      {
+        "id": "VAL-SGK-FINDING-21-SCHEMA-20260910",
+        "type": "schema-conformance",
+        "requirementOrRisk": "Finding 21 authority, consultation, current-work, and combined pending-gate state must conform to Schema 3.0.0 without implying gate satisfaction, risk acceptance, Stage 8 authorization, or release authorization.",
+        "responsibleFunction": "qa",
+        "state": "passed",
+        "environmentId": null,
+        "evidence": [
+          {
+            "id": "REF-SGK-FINDING-21-SCHEMA-VALIDATION-20260910",
+            "title": "Finding 21 project.json schema-conformance validation",
+            "location": "project.json",
+            "sourceAuthority": "SGK QA function",
+            "controlledRecordId": "VAL-SGK-FINDING-21-SCHEMA-20260910",
+            "version": "schema-3.0.0",
+            "digest": null,
+            "access": "repository and recorded validation result",
+            "extensions": {
+              "validator": "ajv-cli",
+              "validatorVersion": "5.0.0",
+              "formatExtension": "ajv-formats 3.0.1",
+              "schemaDialect": "https://json-schema.org/draft/2020-12/schema",
+              "strictMode": true,
+              "allowUnionTypes": true,
+              "result": "project.json valid",
+              "schemaDigest": "sha256:c75528d6a332cd0e7fd9f7b380ac523ff12a573c9fea9b1b276be4b9ef498651"
+            }
+          }
+        ],
+        "resultAt": "2026-09-10T12:00:52-06:00",
+        "limitations": [
+          "Schema validation establishes structural conformance only; it does not satisfy the pending security/privacy gate, accept risk or an exception, authorize Stage 8, or authorize release."
+        ],
+        "controllingGateId": "GATE-SECURITY-PRIVACY-SGK-V1-001",
+        "extensions": {}
+      },
+      {
+        "id": "VAL-SGK-FINDINGS-22-28-INTEGRATION-20260910",
+        "type": "governance-conformance",
+        "requirementOrRisk": "The approved Findings 22 through 28 NIST baseline and security/privacy remediation must be incorporated consistently, the five appendix PDFs must retain their recorded SHA-256 identities and be readable, and project state must remain structurally valid without implying gate satisfaction or release authorization.",
+        "responsibleFunction": "qa",
+        "state": "passed",
+        "environmentId": null,
+        "evidence": [
+          {
+            "id": "REF-SGK-FINDINGS-22-28-VALIDATION-20260910",
+            "title": "Findings 22 through 28 integration, appendix, and state validation",
+            "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+            "sourceAuthority": "SGK QA function",
+            "controlledRecordId": "VAL-SGK-FINDINGS-22-28-INTEGRATION-20260910",
+            "version": "1.0.0-dev.7",
+            "digest": null,
+            "access": "repository and recorded validation result",
+            "extensions": {
+              "schemaValidator": "ajv-cli 5.0.0 with ajv-formats 3.0.1",
+              "schemaVersion": "3.0.0",
+              "schemaResult": "project.json valid",
+              "appendixIntegrityResult": "all five SHA-256 checks passed",
+              "pdfReadabilityResult": "all pages opened and text extracted with pypdf; cover pages rendered and visually inspected",
+              "scopedLinkResult": "valid",
+              "identifierUniquenessResult": "no duplicate project.json IDs",
+              "diffCheckResult": "passed",
+              "stateBoundaryResult": "blocking false; security/privacy and release gates pending; release planned; candidate and final identities null; no distribution or production baseline",
+              "appendixIndex": "docs/appendices/nist/README.md",
+              "digestManifest": "docs/appendices/nist/SHA256SUMS"
+            }
+          }
+        ],
+        "resultAt": "2026-09-10T14:40:08-06:00",
+        "limitations": [
+          "This validation establishes repository consistency, structural conformance, recorded PDF integrity, readability, and link resolution; it does not establish full NIST compliance or satisfy the combined security/privacy gate.",
+          "Material CISO, Legal, and other applicable City subject-matter consultation and the Enterprise AI Manager's evidence-based gate decision remain pending.",
+          "No penetration test, source vulnerability scan, dependency scan, City-system assessment, candidate, tag, distribution artifact, publication, release, or City adoption was performed."
+        ],
+        "controllingGateId": "GATE-SECURITY-PRIVACY-SGK-V1-001",
+        "extensions": {}
+      },
+      {
+        "id": "VAL-SGK-FINDINGS-22-28-CLOSEOUT-20260910",
+        "type": "schema-conformance",
+        "requirementOrRisk": "The owner-approved administrative closeout of Findings 22 through 28 and the next classification checkpoint must conform to Schema 3.0.0 while the combined security/privacy gate, release gate, and Stage 8 boundary remain unchanged.",
+        "responsibleFunction": "qa",
+        "state": "passed",
+        "environmentId": null,
+        "evidence": [
+          {
+            "id": "REF-SGK-FINDINGS-22-28-CLOSEOUT-VALIDATION-20260910",
+            "title": "Findings 22 through 28 closeout state validation",
+            "location": "project.json",
+            "sourceAuthority": "SGK QA function",
+            "controlledRecordId": "VAL-SGK-FINDINGS-22-28-CLOSEOUT-20260910",
+            "version": "schema-3.0.0",
+            "digest": null,
+            "access": "repository and recorded validation result",
+            "extensions": {
+              "validator": "ajv-cli",
+              "validatorVersion": "5.0.0",
+              "formatExtension": "ajv-formats 3.0.1",
+              "result": "project.json valid",
+              "findingState": "Findings 22 through 28 closed",
+              "securityPrivacyGateState": "pending",
+              "releaseGateState": "pending",
+              "releaseState": "planned",
+              "stage8Authorized": false
+            }
+          }
+        ],
+        "resultAt": "2026-09-10T16:03:50-06:00",
+        "limitations": [
+          "Structural validation does not determine the SGK distribution classification, record consultation, satisfy the combined security/privacy gate, accept risk, or authorize Stage 8 or release."
+        ],
+        "controllingGateId": "GATE-SECURITY-PRIVACY-SGK-V1-001",
+        "extensions": {}
+      },
+      {
+        "id": "VAL-SGK-DISTRIBUTION-CLASSIFICATION-20260910",
+        "type": "schema-conformance",
+        "requirementOrRisk": "The approved Public classification must identify its authority, scope, rationale, City-vocabulary mapping boundary, and non-publication effect while the combined security/privacy and release gates remain pending.",
+        "responsibleFunction": "qa",
+        "state": "passed",
+        "environmentId": null,
+        "evidence": [
+          {
+            "id": "REF-SGK-DISTRIBUTION-CLASSIFICATION-VALIDATION-20260910",
+            "title": "SGK Public distribution classification state validation",
+            "location": "project.json",
+            "sourceAuthority": "SGK QA function",
+            "controlledRecordId": "VAL-SGK-DISTRIBUTION-CLASSIFICATION-20260910",
+            "version": "schema-3.0.0",
+            "digest": null,
+            "access": "repository and recorded validation result",
+            "extensions": {
+              "validator": "ajv-cli",
+              "validatorVersion": "5.0.0",
+              "formatExtension": "ajv-formats 3.0.1",
+              "result": "project.json valid",
+              "classification": "Public",
+              "classificationAuthority": "Enterprise AI Manager",
+              "publicationAuthorized": false,
+              "securityPrivacyGateState": "pending",
+              "releaseGateState": "pending",
+              "stage8Authorized": false
+            }
+          }
+        ],
+        "resultAt": "2026-09-10T16:08:26-06:00",
+        "limitations": [
+          "Schema conformance does not establish consultation, satisfy a gate, authorize publication, or replace an authoritative City classification label; map Public if the City vocabulary differs."
+        ],
+        "controllingGateId": "GATE-SECURITY-PRIVACY-SGK-V1-001",
+        "extensions": {}
+      },
+      {
+        "id": "VAL-SGK-CONSULTATION-PACKAGE-DRAFT-20260910",
+        "type": "governance-conformance",
+        "requirementOrRisk": "The one-time consultation package must preserve the Enterprise AI Manager's final authority, separate CISO and Legal review scopes, require attributable exact-revision evidence, and avoid implying consultation, gate satisfaction, publication, or release.",
+        "responsibleFunction": "qa",
+        "state": "passed",
+        "environmentId": null,
+        "evidence": [
+          {
+            "id": "REF-SGK-CONSULTATION-PACKAGE-DRAFT-VALIDATION-20260910",
+            "title": "SGK CISO and Legal consultation package draft validation",
+            "location": "docs/planning/sgk-v1-review/11-security-privacy-consultation-package.md",
+            "sourceAuthority": "SGK QA function",
+            "controlledRecordId": "VAL-SGK-CONSULTATION-PACKAGE-DRAFT-20260910",
+            "version": "draft-1",
+            "digest": null,
+            "access": "repository",
+            "extensions": {
+              "schemaValidator": "ajv-cli 5.0.0 with ajv-formats 3.0.1",
+              "schemaResult": "project.json valid",
+              "linkResult": "consultation package and review-index links valid",
+              "identifierUniquenessResult": "no duplicate project.json IDs",
+              "diffCheckResult": "passed",
+              "issued": false,
+              "exactConsultationRevision": null,
+              "securityPrivacyGateState": "pending",
+              "releaseState": "planned"
+            }
+          }
+        ],
+        "resultAt": "2026-09-10T16:20:18-06:00",
+        "limitations": [
+          "The package is a draft and has not been issued. No CISO or Legal response, concurrence, finding, condition, or objection has been inferred or recorded.",
+          "The exact consultation revision remains null until the owner approves the package and the reviewed file set is committed."
+        ],
+        "controllingGateId": "GATE-SECURITY-PRIVACY-SGK-V1-001",
+        "extensions": {}
+      },
+      {
+        "id": "VAL-SGK-CONSULTATION-PACKAGE-APPROVAL-20260910",
+        "type": "governance-conformance",
+        "requirementOrRisk": "The owner-approved consultation package must record the approval boundary, preserve the pending security/privacy and release gates, and remain unissued until an exact content-revision binding is complete.",
+        "responsibleFunction": "qa",
+        "state": "passed",
+        "environmentId": null,
+        "evidence": [
+          {
+            "id": "REF-SGK-CONSULTATION-PACKAGE-APPROVAL-VALIDATION-20260910",
+            "title": "SGK consultation package owner-approval validation",
+            "location": "docs/planning/sgk-v1-review/11-security-privacy-consultation-package.md",
+            "sourceAuthority": "SGK QA function",
+            "controlledRecordId": "VAL-SGK-CONSULTATION-PACKAGE-APPROVAL-20260910",
+            "version": "owner-approved-unbound",
+            "digest": null,
+            "access": "repository and recorded validation result",
+            "extensions": {
+              "schemaValidator": "ajv-cli 5.0.0 with ajv-formats 3.0.1",
+              "schemaResult": "project.json valid",
+              "linkResult": "local Markdown links valid",
+              "identifierUniquenessResult": "no duplicate project.json IDs",
+              "diffCheckResult": "passed",
+              "nistDigestResult": "all five controlled PDF digests passed",
+              "issued": false,
+              "exactConsultationRevision": null,
+              "securityPrivacyGateState": "pending",
+              "releaseGateState": "pending",
+              "releaseState": "planned",
+              "stage8Authorized": false
+            }
+          }
+        ],
+        "resultAt": "2026-09-10T17:17:37-06:00",
+        "limitations": [
+          "Approval authorizes controlled content commit and revision binding only; it does not record consultation, satisfy a gate, authorize publication, or authorize release.",
+          "The exact consultation content revision remains null until the approved content commit exists and a subsequent state-only commit binds that revision."
+        ],
+        "controllingGateId": "GATE-SECURITY-PRIVACY-SGK-V1-001",
+        "extensions": {}
+      },
+      {
+        "id": "VAL-SGK-CONSULTATION-REVISION-BINDING-20260910",
+        "type": "governance-conformance",
+        "requirementOrRisk": "The consultation package and project state must bind the exact immutable content revision without altering its normative policy content or implying issue, consultation, gate satisfaction, publication, or release.",
+        "responsibleFunction": "qa",
+        "state": "passed",
+        "environmentId": null,
+        "evidence": [
+          {
+            "id": "REF-SGK-CONSULTATION-REVISION-BINDING-VALIDATION-20260910",
+            "title": "SGK consultation revision binding validation",
+            "location": "docs/planning/sgk-v1-review/11-security-privacy-consultation-package.md",
+            "sourceAuthority": "SGK QA function",
+            "controlledRecordId": "VAL-SGK-CONSULTATION-REVISION-BINDING-20260910",
+            "version": "1e59d4eb8eb3135888570465e6fd1f6f47c36580",
+            "digest": null,
+            "access": "repository and recorded validation result",
+            "extensions": {
+              "schemaValidator": "ajv-cli 5.0.0 with ajv-formats 3.0.1",
+              "schemaResult": "project.json valid",
+              "linkResult": "local Markdown links valid",
+              "identifierUniquenessResult": "no duplicate project.json IDs",
+              "diffCheckResult": "passed",
+              "nistDigestResult": "all five controlled PDF digests passed",
+              "exactConsultationRevision": "1e59d4eb8eb3135888570465e6fd1f6f47c36580",
+              "contentTree": "923f3a064cc185fb38512d7103cb014130ee9124",
+              "bindingScope": [
+                "docs/planning/sgk-v1-review/00-review-index.md",
+                "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+                "docs/planning/sgk-v1-review/11-security-privacy-consultation-package.md",
+                "project.json"
+              ],
+              "issued": false,
+              "securityPrivacyGateState": "pending",
+              "releaseGateState": "pending",
+              "releaseState": "planned",
+              "stage8Authorized": false
+            }
+          }
+        ],
+        "resultAt": "2026-09-10T23:25:00-06:00",
+        "limitations": [
+          "This validation establishes revision binding and structural consistency only; it does not issue the package, record consultation, satisfy a gate, authorize publication, or authorize release.",
+          "The Enterprise AI Manager must set the requested response date and control transmission through an approved City channel."
+        ],
+        "controllingGateId": "GATE-SECURITY-PRIVACY-SGK-V1-001",
+        "extensions": {}
+      },
+      {
+        "id": "VAL-SGK-PUBLICATION-20260911",
+        "type": "governance-conformance",
+        "requirementOrRisk": "The publication must preserve authoritative content, use external reference links only, provide private reviewer access and search, and serve the exact verified handbook files without claiming a final SGK release.",
+        "responsibleFunction": "qa",
+        "state": "passed",
+        "environmentId": null,
+        "evidence": [
+          {
+            "id": "REF-SGK-PUBLICATION-VALIDATION",
+            "title": "SGK publication closeout and validation evidence",
+            "location": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+            "sourceAuthority": "SGK primary agent; owner decisions attributed separately",
+            "controlledRecordId": "CHG-SGK-PUBLICATION-001",
+            "version": "1.0.0-dev.8",
+            "digest": null,
+            "access": "repository and originating task",
+            "extensions": {
+              "schemaVersion": "3.0.0",
+              "validator": "Ajv 8.20.0",
+              "formatExtension": "ajv-formats 2.1.1",
+              "strictMode": true,
+              "allowUnionTypes": true,
+              "sourceChapters": 18,
+              "handbookPages": 91,
+              "wordInternalLinks": 139,
+              "pdfInternalLinks": 142,
+              "externalPublicationsEmbedded": 0,
+              "localHttpChecks": 30,
+              "types": "passed",
+              "scopedLint": "passed",
+              "build": "passed",
+              "productionDependencyAudit": "zero known vulnerabilities at check time",
+              "browser": "desktop, mobile, navigation, search and local suggestion submission verified",
+              "siteSourceRevision": "273888a21732ade58d256dc9d00b1b667306fb74"
+            }
+          }
+        ],
+        "resultAt": "2026-09-11T18:50:21.909325+00:00",
+        "limitations": [
+          "Sequential checks by the implementing agent are not independent human approval, security certification, a penetration test, or a full NIST compliance assessment.",
+          "Local sign-in tests use the development mock; production access is enforced by the Sites invitation and identity platform.",
+          "A published review edition does not satisfy pending exact-release gates, create an immutable SGK release, or establish effective City policy."
+        ],
+        "controllingGateId": null,
+        "extensions": {}
+      }
+    ],
+    "environments": [],
+    "documentationRoot": "docs",
+    "documentationLocations": [
+      {
+        "type": "decision",
+        "location": "docs/planning/sgk-v1-review",
+        "extensions": {}
+      },
+      {
+        "type": "sprint",
+        "location": "docs/planning/sprints",
+        "extensions": {}
+      },
+      {
+        "type": "other",
+        "location": ".governance/rules",
+        "extensions": {}
+      },
+      {
+        "type": "other",
+        "location": "docs/appendices/nist",
+        "extensions": {
+          "purpose": "controlled-security-privacy-ai-and-software-supply-chain-reference-appendix",
+          "digestManifest": "docs/appendices/nist/SHA256SUMS"
+        }
+      }
+    ],
+    "extensions": {}
+  },
+  "gates": [
+    {
+      "id": "GATE-PRODUCT-SGK-V1-001",
+      "function": "product",
+      "scopeType": "release",
+      "scopeId": "sgk-v1",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "product authority",
+      "decision": "SGK v1.0 product boundary accepted from the locked transfer package.",
+      "decisionAt": "2026-08-31T16:20:57-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-TRANSFER-PACKAGE",
+          "title": "SGK v1 Transfer Package",
+          "location": "controlled-record:SGK-v1-Transfer-Package",
+          "sourceAuthority": "SGK owner",
+          "controlledRecordId": "SGK-V1-TRANSFER-PACKAGE",
+          "version": "1.0",
+          "digest": null,
+          "access": "Request the controlled source from the SGK owner.",
+          "extensions": {}
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    },
+    {
+      "id": "GATE-ARCH-SGK-V1-001",
+      "function": "architecture",
+      "scopeType": "release",
+      "scopeId": "sgk-v1",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "architecture authority",
+      "decision": "SGK v1.0 tool-neutral repository architecture accepted from the locked transfer package.",
+      "decisionAt": "2026-08-31T16:20:57-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-TRANSFER-PACKAGE-ARCH",
+          "title": "SGK v1 Transfer Package",
+          "location": "controlled-record:SGK-v1-Transfer-Package",
+          "sourceAuthority": "SGK owner",
+          "controlledRecordId": "SGK-V1-TRANSFER-PACKAGE",
+          "version": "1.0",
+          "digest": null,
+          "access": "Request the controlled source from the SGK owner.",
+          "extensions": {}
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    },
+    {
+      "id": "GATE-GOV-SGK-STATE-001",
+      "function": "governance",
+      "scopeType": "artifact-set",
+      "scopeId": "canonical-project-state-model",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "SGK owner",
+      "decision": "The canonical project-state model was approved after owner review.",
+      "decisionAt": "2026-08-31T16:58:44-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-PROJECT-STATE-RULE",
+          "title": "Project State Rules",
+          "location": ".governance/rules/05-project-state.md",
+          "sourceAuthority": "SGK owner",
+          "controlledRecordId": "SGK-RULE-05",
+          "version": "1.0.0-dev.3",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        },
+        {
+          "id": "REF-SGK-PROJECT-STATE-PROPOSAL",
+          "title": "Canonical Project-State Model Proposal",
+          "location": "docs/planning/canonical-state-model-proposal.md",
+          "sourceAuthority": "SGK owner",
+          "controlledRecordId": "SGK-STATE-PROPOSAL",
+          "version": "approved-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    },
+    {
+      "id": "GATE-GOV-SGK-REVIEW-01",
+      "function": "governance",
+      "scopeType": "review-proposal",
+      "scopeId": "sgk-review-01",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "SGK owner",
+      "decision": "AI Agent Delegation and Subagent Operating Model approved for incorporation.",
+      "decisionAt": "2026-09-01T09:47:06-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-REVIEW-01",
+          "title": "AI Agent Delegation and Subagent Operating Model review proposal",
+          "location": "docs/planning/sgk-v1-review/01-ai-agent-delegation-proposal.md",
+          "sourceAuthority": "SGK owner",
+          "controlledRecordId": "SGK-REVIEW-01",
+          "version": "approved-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    },
+    {
+      "id": "GATE-GOV-SGK-REVIEW-02",
+      "function": "governance",
+      "scopeType": "review-proposal",
+      "scopeId": "sgk-review-02",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "SGK owner",
+      "decision": "City Policy Authority and Adoption Controls approved for incorporation.",
+      "decisionAt": "2026-09-08T11:25:49-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-REVIEW-02",
+          "title": "City Policy Authority and Adoption Controls review proposal",
+          "location": "docs/planning/sgk-v1-review/02-city-policy-readiness-proposal.md",
+          "sourceAuthority": "SGK owner",
+          "controlledRecordId": "SGK-REVIEW-02",
+          "version": "approved-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    },
+    {
+      "id": "GATE-GOV-SGK-REVIEW-03",
+      "function": "governance",
+      "scopeType": "review-proposal",
+      "scopeId": "sgk-review-03",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "SGK owner",
+      "decision": "Lifecycle Operating Controls approved for incorporation.",
+      "decisionAt": "2026-09-08T11:25:49-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-REVIEW-03",
+          "title": "Lifecycle Operating Controls review proposal",
+          "location": "docs/planning/sgk-v1-review/03-lifecycle-operating-controls-proposal.md",
+          "sourceAuthority": "SGK owner",
+          "controlledRecordId": "SGK-REVIEW-03",
+          "version": "approved-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    },
+    {
+      "id": "GATE-GOV-SGK-DATA-CONTRACT-001",
+      "function": "governance",
+      "scopeType": "change-record",
+      "scopeId": "CHG-SGK-SECTION-4",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "SGK owner",
+      "decision": "The owner accepted the Section 4 data contract, executable schema, migrated state record, linked guidance, and validation evidence.",
+      "decisionAt": "2026-09-08T12:47:50-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-DATA-CONTRACT-SCHEMA",
+          "title": "SGK project.json schema 2.0.0",
+          "location": ".governance/schemas/history/project.schema-2.0.0.json",
+          "sourceAuthority": "SGK governance authority",
+          "controlledRecordId": "SGK-PROJECT-SCHEMA-2.0.0",
+          "version": "2.0.0",
+          "digest": "sha256:1efc70552dcd0393b9ee6af576dd895382d7047ce295a95f5c7339762f94d404",
+          "access": "repository",
+          "extensions": {}
+        },
+        {
+          "id": "REF-SGK-DATA-CONTRACT-INSTANCE",
+          "title": "Section 4 project-state data-contract acceptance record",
+          "location": "docs/planning/sgk-v1-review/04-project-state-data-contract-proposal.md",
+          "sourceAuthority": "SGK governance authority",
+          "controlledRecordId": "SGK-PROJECT-STATE",
+          "version": "owner-approved-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    },
+    {
+      "id": "GATE-GOV-SGK-REVIEW-05",
+      "function": "governance",
+      "scopeType": "review-proposal",
+      "scopeId": "SGK-REVIEW-05",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "SGK owner",
+      "decision": "The SGK owner, acting as approval authority, approved all four Section 5 dispositions and authorized incorporation of Findings 1 through 11.",
+      "decisionAt": "2026-09-08T13:25:52-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-REVIEW-05",
+          "title": "SGK v1.0 Cross-Document Readiness Audit",
+          "location": "docs/planning/sgk-v1-review/05-cross-document-readiness-audit.md",
+          "sourceAuthority": "SGK governance authority",
+          "controlledRecordId": "SGK-REVIEW-05",
+          "version": "owner-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    },
+    {
+      "id": "GATE-GOV-SGK-REMEDIATION-001",
+      "function": "governance",
+      "scopeType": "change-record",
+      "scopeId": "CHG-SGK-FINDINGS-1-11",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "SGK owner",
+      "decision": "The SGK owner verified and accepted the incorporated remediation and closed Findings 1 through 11.",
+      "decisionAt": "2026-09-08T14:10:10-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-1-11-REMEDIATION",
+          "title": "Section 5 remediation evidence",
+          "location": "docs/planning/sgk-v1-review/05-cross-document-readiness-audit.md",
+          "sourceAuthority": "SGK governance authority",
+          "controlledRecordId": "CHG-SGK-FINDINGS-1-11",
+          "version": "1.0.0-dev.4",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    },
+    {
+      "id": "GATE-GOV-SGK-FINDING-12-001",
+      "function": "governance",
+      "scopeType": "review-proposal",
+      "scopeId": "SGK-REVIEW-07",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "SGK owner",
+      "decision": "The SGK owner approved all seven Finding 12 procedure decisions and the development-layer work-identity preflight for incorporation.",
+      "decisionAt": "2026-09-08T14:40:50-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-12-GATE",
+          "title": "Finding 12 candidate-to-final identity proposal",
+          "location": "docs/planning/sgk-v1-review/07-candidate-to-final-identity-proposal.md",
+          "sourceAuthority": "SGK governance authority",
+          "controlledRecordId": "SGK-REVIEW-07",
+          "version": "approved-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    },
+    {
+      "id": "GATE-GOV-SGK-FINDING-12-REMEDIATION-001",
+      "function": "governance",
+      "scopeType": "change-record",
+      "scopeId": "CHG-SGK-FINDING-12",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "SGK owner",
+      "decision": "The SGK owner accepted the incorporated Finding 12 remediation and closed the finding.",
+      "decisionAt": "2026-09-08T17:16:15-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDING-12-REMEDIATION-GATE",
+          "title": "Finding 12 implementation and validation evidence",
+          "location": "docs/planning/sgk-v1-review/05-cross-document-readiness-audit.md",
+          "sourceAuthority": "SGK governance authority",
+          "controlledRecordId": "CHG-SGK-FINDING-12",
+          "version": "1.0.0-dev.5",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    },
+    {
+      "id": "GATE-GOV-SGK-FINAL-AUDIT-001",
+      "function": "governance",
+      "scopeType": "review",
+      "scopeId": "SGK-REVIEW-08",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "SGK owner",
+      "decision": "The SGK owner verified the recorded remediation, accepted the bounded 1.0.0-dev.6 remediation as an accepted development revision, and administratively closed Findings 13 through 20.",
+      "decisionAt": "2026-09-09T15:42:04-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINAL-AUDIT-GATE",
+          "title": "SGK v1.0 Final Independent Audit",
+          "location": "docs/planning/sgk-v1-review/08-final-sgk-audit.md",
+          "sourceAuthority": "SGK audit functions",
+          "controlledRecordId": "SGK-REVIEW-08",
+          "version": "audit-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        },
+        {
+          "id": "REF-SGK-FINAL-AUDIT-CLOSEOUT",
+          "title": "Findings 13 through 20 owner closeout decision",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {
+        "findingStates": {
+          "FINDING-SGK-013": "closed",
+          "FINDING-SGK-014": "closed",
+          "FINDING-SGK-015": "closed",
+          "FINDING-SGK-016": "closed",
+          "FINDING-SGK-017": "closed",
+          "FINDING-SGK-018": "closed",
+          "FINDING-SGK-019": "closed",
+          "FINDING-SGK-020": "closed"
+        }
+      }
+    },
+    {
+      "id": "GATE-GOV-SGK-FINDINGS-13-20-REMEDIATION-001",
+      "function": "governance",
+      "scopeType": "change-record",
+      "scopeId": "CHG-SGK-FINDINGS-13-20",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "SGK owner",
+      "decision": "The SGK owner verified and accepted the bounded 1.0.0-dev.6 remediation and administratively closed Findings 13 through 20.",
+      "decisionAt": "2026-09-09T15:42:04-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-FINDINGS-13-20-REMEDIATION-GATE",
+          "title": "Findings 13 through 20 remediation and validation record",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK development and audit functions",
+          "controlledRecordId": "CHG-SGK-FINDINGS-13-20",
+          "version": "1.0.0-dev.6",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        },
+        {
+          "id": "REF-SGK-FINDINGS-13-20-CLOSEOUT-GATE",
+          "title": "Findings 13 through 20 owner closeout decision",
+          "location": "docs/planning/sgk-v1-review/09-final-audit-remediation.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-13-20-CLOSEOUT",
+          "version": "accepted-review-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "sourceRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc"
+          }
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    },
+    {
+      "id": "GATE-GOV-SGK-STAGE-7-PR-REVIEW-001",
+      "function": "governance",
+      "scopeType": "change-record",
+      "scopeId": "CHG-SGK-V1-STAGE-7-PR",
+      "targetRelease": "1.0.0",
+      "state": "satisfied",
+      "owner": "SGK owner",
+      "decision": "The SGK owner approved repository integration of PR 1 at exact reviewed head c8e53180f4c5d24654715b3ebb490de7fe8b6847 and authorized its merge into main. Merge commit c557f30ac96d7c5c0b2e4ada755bbfa9dac6079f preserves the reviewed head as its second parent, and its tree exactly matches the reviewed-head tree. This satisfies only the Stage 7 pull-request review gate.",
+      "decisionAt": "2026-09-09T17:09:01-06:00",
+      "evidence": [
+        {
+          "id": "REF-SGK-STAGE-7-PR-GATE-AUTHORIZATION",
+          "title": "SGK v1.0 Stage 7 authorization record",
+          "location": "docs/planning/sgk-v1-review/06-final-incorporation-and-release-checklist.md",
+          "sourceAuthority": "SGK owner (approval authority)",
+          "controlledRecordId": "DEC-SGK-V1-STAGE-7-PR",
+          "version": "authorized-stage-7-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {
+            "acceptedRemediationRevision": "09c7e34d5c218266084580e6caba5342dcd68dcc",
+            "closeoutBaselineRevision": "84e6b8abca2c837cb8d7f23093ddfd8f9e448f08"
+          }
+        },
+        {
+          "id": "REF-SGK-STAGE-7-PR-REVIEW",
+          "title": "SGK 1.0.0-dev.6 development revision for review",
+          "location": "https://github.com/dpiersol/sdlc-governance-kit/pull/1",
+          "sourceAuthority": "GitHub repository record",
+          "controlledRecordId": "PR-SGK-V1-001",
+          "version": "reviewed-head-revision",
+          "digest": null,
+          "access": "private repository pull request",
+          "extensions": {
+            "pullRequestNumber": 1,
+            "openedHeadRevision": "21f33e142887ceb8ffb8a67ca07cb3319a4b2036",
+            "reviewedHeadRevision": "c8e53180f4c5d24654715b3ebb490de7fe8b6847",
+            "baseRevision": "b7dd1c678b05046d05e6b86c22a9003b887489ff"
+          }
+        },
+        {
+          "id": "REF-SGK-STAGE-7-MERGE",
+          "title": "SGK PR 1 exact-head approval, merge, and integration validation",
+          "location": "https://github.com/dpiersol/sdlc-governance-kit/pull/1",
+          "sourceAuthority": "SGK owner (approval authority) and GitHub repository record",
+          "controlledRecordId": "DEC-SGK-V1-STAGE-7-MERGE",
+          "version": "merged-revision",
+          "digest": null,
+          "access": "private repository pull request",
+          "extensions": {
+            "pullRequestNumber": 1,
+            "reviewedHeadRevision": "c8e53180f4c5d24654715b3ebb490de7fe8b6847",
+            "preMergeBaseRevision": "b7dd1c678b05046d05e6b86c22a9003b887489ff",
+            "mergeRevision": "c557f30ac96d7c5c0b2e4ada755bbfa9dac6079f",
+            "mergeMethod": "merge-commit",
+            "mergedAt": "2026-09-09T17:09:01-06:00",
+            "mergedBy": "dpiersol",
+            "parentRevisions": [
+              "b7dd1c678b05046d05e6b86c22a9003b887489ff",
+              "c8e53180f4c5d24654715b3ebb490de7fe8b6847"
+            ],
+            "reviewedTree": "3da18ea637d32b47cef131603e55c6e5efc310f6",
+            "integratedTree": "3da18ea637d32b47cef131603e55c6e5efc310f6",
+            "treeMatchesReviewedHead": true,
+            "validationCompletedAt": "2026-09-09T17:35:25-06:00",
+            "validationResult": "passed",
+            "schemaVersion": "3.0.0",
+            "schemaDigest": "sha256:c75528d6a332cd0e7fd9f7b380ac523ff12a573c9fea9b1b276be4b9ef498651"
+          }
+        }
+      ],
+      "conditions": [],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {
+        "sourceBranch": "codex/sgk-v1-review-package",
+        "targetBranch": "main",
+        "pullRequestNumber": 1,
+        "pullRequestUrl": "https://github.com/dpiersol/sdlc-governance-kit/pull/1",
+        "mergeDecisionId": "DEC-SGK-V1-STAGE-7-MERGE",
+        "reviewedHeadRevision": "c8e53180f4c5d24654715b3ebb490de7fe8b6847",
+        "mergeRevision": "c557f30ac96d7c5c0b2e4ada755bbfa9dac6079f"
+      }
+    },
+    {
+      "id": "GATE-SECURITY-PRIVACY-SGK-V1-001",
+      "function": "security-privacy",
+      "scopeType": "release",
+      "scopeId": "sgk-v1",
+      "targetRelease": "1.0.0",
+      "state": "pending",
+      "owner": "Enterprise AI Manager",
+      "decision": null,
+      "decisionAt": null,
+      "evidence": [
+        {
+          "id": "REF-SGK-SECURITY-PRIVACY-GATE-AUTHORITY",
+          "title": "Finding 21 security/privacy authority and combined-gate decision",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDING-021-DISPOSITION",
+          "version": "approved-remediation-revision",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {}
+        },
+        {
+          "id": "REF-SGK-FINDINGS-22-28-REMEDIATION-GATE",
+          "title": "Findings 22 through 28 integrated NIST baseline and remediation record",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager and SGK development/validation functions",
+          "controlledRecordId": "DEC-SGK-FINDINGS-022-028-DISPOSITION",
+          "version": "1.0.0-dev.7-remediation-revision",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {
+            "appendix": "docs/appendices/nist/README.md",
+            "digestManifest": "docs/appendices/nist/SHA256SUMS",
+            "findingState": "closed"
+          }
+        },
+        {
+          "id": "REF-SGK-FINDINGS-22-28-OWNER-CLOSEOUT",
+          "title": "Enterprise AI Manager acceptance and administrative closeout of Findings 22 through 28",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and approval authority)",
+          "controlledRecordId": "DEC-SGK-FINDINGS-022-028-CLOSEOUT",
+          "version": "owner-approved-closeout",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {
+            "acceptedDevelopmentVersion": "1.0.0-dev.7",
+            "decidedAt": "2026-09-10T16:03:50-06:00",
+            "gateSatisfied": false
+          }
+        },
+        {
+          "id": "REF-SGK-DISTRIBUTION-CLASSIFICATION-DECISION",
+          "title": "Enterprise AI Manager SGK distribution classification decision",
+          "location": "docs/planning/sgk-v1-review/10-security-privacy-readiness-review.md",
+          "sourceAuthority": "Enterprise AI Manager (SGK owner and classification authority)",
+          "controlledRecordId": "DEC-SGK-DISTRIBUTION-CLASSIFICATION-001",
+          "version": "approved-decision",
+          "digest": null,
+          "access": "repository and originating task record",
+          "extensions": {
+            "classification": "Public",
+            "decidedAt": "2026-09-10T16:08:26-06:00",
+            "publicationAuthorized": false,
+            "cityVocabularyMappingRequiredIfDifferent": true
+          }
+        }
+      ],
+      "conditions": [
+        "Record material consultation or the owner-directed SGK publication follow-up sequencing in CHG-SGK-PUBLICATION-001; consultation is not a build blocker and controlling law and City policy remain binding.",
+        "Record the Enterprise AI Manager's evidence-based gate decision for the exact release scope."
+      ],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {
+        "gateModel": "combined-security-privacy",
+        "pendingIsNotWorkBlocked": true
+      }
+    },
+    {
+      "id": "GATE-RELEASE-SGK-V1-001",
+      "function": "release",
+      "scopeType": "release",
+      "scopeId": "sgk-v1",
+      "targetRelease": "1.0.0",
+      "state": "pending",
+      "owner": "Enterprise AI Manager",
+      "decision": null,
+      "decisionAt": null,
+      "evidence": [
+        {
+          "id": "REF-SGK-FINAL-AUDIT-RELEASE-BLOCK",
+          "title": "SGK v1.0 Final Independent Audit",
+          "location": "docs/planning/sgk-v1-review/08-final-sgk-audit.md",
+          "sourceAuthority": "SGK audit functions",
+          "controlledRecordId": "SGK-REVIEW-08",
+          "version": "audit-revision",
+          "digest": null,
+          "access": "repository",
+          "extensions": {}
+        }
+      ],
+      "conditions": [
+        "Exact integrated-candidate validation and required release-readiness gates remain incomplete."
+      ],
+      "exceptionReference": null,
+      "reviewAt": null,
+      "extensions": {}
+    }
+  ],
+  "authoritativeArtifacts": [
+    {
+      "id": "ART-SGK-ORGANIZATIONAL-SDLC",
+      "type": "organizational-sdlc-framework",
+      "title": "AI-Assisted Software Development Lifecycle Framework v1.0",
+      "authorityLevel": 1,
+      "owner": "organizational SDLC authority",
+      "location": "controlled-record:AI-Assisted-SDLC-Framework-v1.0",
+      "version": "1.0",
+      "decisionState": "approved",
+      "approvedBy": "organizational SDLC authority",
+      "approvedAt": null,
+      "supersedes": null,
+      "digest": "sha256:18fb3a12ef7558cd94cd1fa5954c408cf859a9b861879bdece20f95092260ac6",
+      "controlledRecordId": "AI-ASSISTED-SDLC-FRAMEWORK-V1.0",
+      "access": "Request the controlled source from the organizational SDLC authority.",
+      "extensions": {
+        "repositoryDerivative": {
+          "location": "SDLC & Deliverance Governance Framework.docx",
+          "authority": "non-authoritative-derivative",
+          "digest": "sha256:123c8d5f99aae49e18ddd2336b7d2831d5e72c5d14eabdf701a761e676a0b086",
+          "provenance": "docs/reference/framework-source-provenance.md",
+          "adoptionBaseline": "excluded",
+          "distributionDisposition": "exclude-unless-explicitly-authorized-as-labeled-reference"
+        }
+      }
+    },
+    {
+      "id": "ART-SGK-CONSTITUTION",
+      "type": "project-constitution",
+      "title": "SGK Project Constitution",
+      "authorityLevel": 2,
+      "owner": "Enterprise AI Manager",
+      "location": "GOVERNANCE.md",
+      "version": "1.0.0-dev.8",
+      "decisionState": "proposed",
+      "approvedBy": null,
+      "approvedAt": null,
+      "supersedes": null,
+      "digest": null,
+      "controlledRecordId": "SGK-GOVERNANCE",
+      "access": "repository",
+      "extensions": {}
+    },
+    {
+      "id": "ART-SGK-RULES",
+      "type": "repository-rules",
+      "title": "SGK Governance Rules",
+      "authorityLevel": 7,
+      "owner": "Enterprise AI Manager",
+      "location": ".governance/rules",
+      "version": "1.0.0-dev.8",
+      "decisionState": "proposed",
+      "approvedBy": null,
+      "approvedAt": null,
+      "supersedes": null,
+      "digest": null,
+      "controlledRecordId": "SGK-RULES",
+      "access": "repository",
+      "extensions": {}
+    },
+    {
+      "id": "ART-SGK-PROJECT-SCHEMA-2",
+      "type": "machine-readable-schema",
+      "title": "SGK project.json schema 2.0.0",
+      "authorityLevel": 7,
+      "owner": "Enterprise AI Manager",
+      "location": ".governance/schemas/history/project.schema-2.0.0.json",
+      "version": "2.0.0",
+      "decisionState": "approved",
+      "approvedBy": "Enterprise AI Manager",
+      "approvedAt": "2026-09-08T12:47:50-06:00",
+      "supersedes": null,
+      "digest": "sha256:1efc70552dcd0393b9ee6af576dd895382d7047ce295a95f5c7339762f94d404",
+      "controlledRecordId": "SGK-PROJECT-SCHEMA-2.0.0",
+      "access": "repository",
+      "extensions": {}
+    },
+    {
+      "id": "ART-SGK-PROJECT-SCHEMA",
+      "type": "machine-readable-schema",
+      "title": "SGK project.json schema 3.0.0",
+      "authorityLevel": 7,
+      "owner": "Enterprise AI Manager",
+      "location": ".governance/schemas/project.schema.json",
+      "version": "3.0.0",
+      "decisionState": "proposed",
+      "approvedBy": null,
+      "approvedAt": null,
+      "supersedes": "ART-SGK-PROJECT-SCHEMA-2",
+      "digest": "sha256:c75528d6a332cd0e7fd9f7b380ac523ff12a573c9fea9b1b276be4b9ef498651",
+      "controlledRecordId": "SGK-PROJECT-SCHEMA-3.0.0",
+      "access": "repository",
+      "extensions": {}
+    },
+    {
+      "id": "ART-SGK-NIST-CSF-2",
+      "type": "controlled-reference-appendix",
+      "title": "NIST Cybersecurity Framework 2.0 (NIST CSWP 29)",
+      "authorityLevel": 7,
+      "owner": "Enterprise AI Manager",
+      "location": "docs/appendices/nist/NIST.CSWP.29.pdf",
+      "version": "2.0 final",
+      "decisionState": "approved",
+      "approvedBy": "Enterprise AI Manager",
+      "approvedAt": "2026-09-10T14:23:13-06:00",
+      "supersedes": null,
+      "digest": "sha256:3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c",
+      "controlledRecordId": "NIST-CSWP-29",
+      "access": "repository appendix and official NIST publication page",
+      "extensions": {"authority": "external-reference", "content": "unchanged-official-pdf"}
+    },
+    {
+      "id": "ART-SGK-NIST-SSDF-1-1",
+      "type": "controlled-reference-appendix",
+      "title": "NIST SP 800-218 Secure Software Development Framework 1.1",
+      "authorityLevel": 7,
+      "owner": "Enterprise AI Manager",
+      "location": "docs/appendices/nist/NIST.SP.800-218.pdf",
+      "version": "1.1 final",
+      "decisionState": "approved",
+      "approvedBy": "Enterprise AI Manager",
+      "approvedAt": "2026-09-10T14:23:13-06:00",
+      "supersedes": null,
+      "digest": "sha256:617746e553a9e2da49bfbd4eef0dfc3094758a39b869314e4173ac36605cde22",
+      "controlledRecordId": "NIST-SP-800-218",
+      "access": "repository appendix and official NIST publication page",
+      "extensions": {"authority": "external-reference", "content": "unchanged-official-pdf"}
+    },
+    {
+      "id": "ART-SGK-NIST-PRIVACY-1",
+      "type": "controlled-reference-appendix",
+      "title": "NIST Privacy Framework 1.0 (NIST CSWP 10)",
+      "authorityLevel": 7,
+      "owner": "Enterprise AI Manager",
+      "location": "docs/appendices/nist/NIST.CSWP.01162020.pdf",
+      "version": "1.0 final",
+      "decisionState": "approved",
+      "approvedBy": "Enterprise AI Manager",
+      "approvedAt": "2026-09-10T14:23:13-06:00",
+      "supersedes": null,
+      "digest": "sha256:58e1f2373e1c8a5782f7ddfce677fa9fc15e2d920ec0ab97ee754697e91bc2f0",
+      "controlledRecordId": "NIST-CSWP-10",
+      "access": "repository appendix and official NIST publication page",
+      "extensions": {"authority": "external-reference", "content": "unchanged-official-pdf"}
+    },
+    {
+      "id": "ART-SGK-NIST-SP-800-218A",
+      "type": "controlled-reference-appendix",
+      "title": "NIST SP 800-218A Generative AI and Dual-Use Foundation Model SSDF Community Profile",
+      "authorityLevel": 7,
+      "owner": "Enterprise AI Manager",
+      "location": "docs/appendices/nist/NIST.SP.800-218A.pdf",
+      "version": "final",
+      "decisionState": "approved",
+      "approvedBy": "Enterprise AI Manager",
+      "approvedAt": "2026-09-10T14:23:13-06:00",
+      "supersedes": null,
+      "digest": "sha256:e088c8bc75716824dae7c36a987f408364638561d381ed001b5c12254a7b10d8",
+      "controlledRecordId": "NIST-SP-800-218A",
+      "access": "repository appendix and official NIST publication page",
+      "extensions": {"authority": "external-reference", "content": "unchanged-official-pdf", "applicationMode": "mandatory-project-applicability-assessment"}
+    },
+    {
+      "id": "ART-SGK-NIST-SP-800-204D",
+      "type": "controlled-reference-appendix",
+      "title": "NIST SP 800-204D Software Supply Chain Security in DevSecOps CI/CD Pipelines",
+      "authorityLevel": 7,
+      "owner": "Enterprise AI Manager",
+      "location": "docs/appendices/nist/NIST.SP.800-204D.pdf",
+      "version": "final",
+      "decisionState": "approved",
+      "approvedBy": "Enterprise AI Manager",
+      "approvedAt": "2026-09-10T14:23:13-06:00",
+      "supersedes": null,
+      "digest": "sha256:74e404d98c9dd74722b678246e5127ffeede71c4b80d0c631c995650128174e8",
+      "controlledRecordId": "NIST-SP-800-204D",
+      "access": "repository appendix and official NIST publication page",
+      "extensions": {"authority": "external-reference", "content": "unchanged-official-pdf", "applicationMode": "mandatory-project-applicability-assessment"}
+    }
+  ],
+  "release": {
+    "targetVersion": "1.0.0",
+    "releaseType": "distribution",
+    "candidateIdentity": null,
+    "state": "planned",
+    "authorizedBy": null,
+    "authorizedAt": null,
+    "finalIdentity": null,
+    "extensions": {}
+  },
+  "distribution": {
+    "baselineVersion": null,
+    "location": null,
+    "owner": null,
+    "releaseRecord": null,
+    "publishedAt": null,
+    "extensions": {}
+  },
+  "production": {
+    "state": "not-released",
+    "baselineVersion": null,
+    "environmentId": null,
+    "owner": null,
+    "assessedAt": null,
+    "extensions": {}
+  },
+  "extensions": {
+    "publication": {
+      "controllingWork": "CHG-SGK-PUBLICATION-001",
+      "consultation": "separate-follow-up",
+      "previousScopeSuperseded": true,
+      "edition": "1.0.0-dev.8",
+      "state": "published-review-edition",
+      "siteUrl": "https://sgk-governance-library.dpiersol10852.chatgpt.site",
+      "siteProjectId": "appgprj_6aa43d66c2208191973e2aeb0edb1303",
+      "siteVersion": 3,
+      "siteVersionId": "appgprj_6aa43d66c2208191973e2aeb0edb1303~appgver_7a689e78a24481918f2c69471f3c854e",
+      "siteDeploymentId": "appgdep_6aa44d6110fc8191a721e7e29fcb1144",
+      "siteSourceRevision": "273888a21732ade58d256dc9d00b1b667306fb74",
+      "publishedAt": "2026-09-11T18:50:21.909325+00:00",
+      "audience": "owner-private; dpiersol@cabq.gov; no additional viewers or groups",
+      "wordSha256": "b397f526d61af8afcd14ce472b2656d553a080323ea3d21b3a38c1c5faa1acb7",
+      "pdfSha256": "cc854d24f0b3d91a745524fdf9207dcd4c72467346b9d65bfe08f43403c3ea11",
+      "evidence": "docs/planning/sgk-v1-review/12-publication-closeout.md",
+      "releaseBoundary": "This is a review-service publication, not the immutable SGK 1.0.0 distribution or effective City policy."
+    }
+  }
+}
